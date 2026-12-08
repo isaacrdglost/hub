@@ -5,11 +5,13 @@ import { usePathname } from "next/navigation";
 
 const ITEMS = [
   { href: "/", label: "Visão geral" },
+  { href: "/projetos", label: "Projetos" },
+  { href: "/atividade", label: "Atividade" },
   { href: "/agentes", label: "Agentes" },
   { href: "/skills", label: "Skills" },
 ] as const;
 
-const UPCOMING = ["Editor de vídeo", "Calendário de conteúdo"] as const;
+const UPCOMING = ["Editor de vídeo"] as const;
 
 function isActive(pathname: string | null, href: string): boolean {
   if (pathname === null) return false;

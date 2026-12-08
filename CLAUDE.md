@@ -5,14 +5,22 @@ Espaço central de criação e desenvolvimento. Aqui ficam projetos, conteúdo, 
 ## Estrutura
 
 ```
-dashboard/          app Next.js do hub (visão geral, agentes, skills)
+dashboard/          app Next.js do hub (projetos, atividade, agentes, skills)
+scripts/hub.mjs     CLI que liga esta conversa ao dashboard publicado
+docs/deploy.md      como publicar na Vercel
 knowledge/<agente>/ conhecimento de cada agente: inbox, sources, notes, feedback.md
 catalog/skills.json curadoria de skills (instaladas, para avaliar, descartadas)
 .claude/agents/     definição dos agentes
 .claude/skills/     skills instaladas; origem e licença em SOURCES.md
 ```
 
-O dashboard lê esses arquivos a cada acesso. Ao instalar ou descartar uma skill, atualize `catalog/skills.json` e `.claude/skills/SOURCES.md`.
+Agentes, skills e conhecimento vêm dos arquivos (atualizam a cada deploy). Projetos, tarefas, atividade e sessões vêm do Postgres (`dashboard/src/lib/db/schema.ts`). Sem `DATABASE_URL`, o desenvolvimento usa PGlite em `dashboard/.data/`. Ao mudar o schema: `npm run db:generate`.
+
+Ao instalar ou descartar uma skill, atualize `catalog/skills.json` e `.claude/skills/SOURCES.md`.
+
+## Quadro do hub
+
+O usuário acompanha o trabalho pelo dashboard. Use a skill `hub` para manter os quadros em dia: crie a tarefa ao começar algo com mais de um passo, mova ao avançar e conclua ao terminar.
 
 ## Skills de terceiros
 

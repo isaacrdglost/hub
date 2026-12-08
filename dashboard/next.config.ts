@@ -1,10 +1,19 @@
+import path from "node:path";
 import type { NextConfig } from "next";
 
+const hubRoot = path.join(__dirname, "..");
+
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  serverExternalPackages: ["@electric-sql/pglite"],
+  // Agents, skills and knowledge live outside the app folder; ship them with the server.
+  outputFileTracingRoot: hubRoot,
+  outputFileTracingIncludes: {
+    "/*": ["../.claude/agents/**/*.md", "../.claude/skills/*/SKILL.md", "../knowledge/**/*", "../catalog/**/*"],
+  },
   turbopack: {
+    root: hubRoot,
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],

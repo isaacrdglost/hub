@@ -14,6 +14,7 @@
   --ok: #3d7a4f;
   --warn: #a2680c;
   --off: #a1a19a;
+  --danger: #a33a32;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -31,6 +32,7 @@
     --ok: #79b48a;
     --warn: #d6a24e;
     --off: #6a6a65;
+    --danger: #e0817a;
   }
 }
 
@@ -48,6 +50,7 @@
   --color-ok: var(--ok);
   --color-warn: var(--warn);
   --color-off: var(--off);
+  --color-danger: var(--danger);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
