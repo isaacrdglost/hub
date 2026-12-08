@@ -2,9 +2,25 @@
 
 Espaço central de criação e desenvolvimento. Aqui ficam projetos, conteúdo, automações e o dashboard do hub.
 
+## Estrutura
+
+```
+dashboard/          app Next.js do hub (visão geral, agentes, skills)
+knowledge/<agente>/ conhecimento de cada agente: inbox, sources, notes, feedback.md
+catalog/skills.json curadoria de skills (instaladas, para avaliar, descartadas)
+.claude/agents/     definição dos agentes
+.claude/skills/     skills instaladas; origem e licença em SOURCES.md
+```
+
+O dashboard lê esses arquivos a cada acesso. Ao instalar ou descartar uma skill, atualize `catalog/skills.json` e `.claude/skills/SOURCES.md`.
+
+## Skills de terceiros
+
+Antes de instalar, leia o conteúdo inteiro e verifique licença, scripts executáveis e chamadas de rede. Skills que baixam instruções remotas em tempo de uso ficam fora.
+
 ## Stack
 
-- Next.js (App Router) com TypeScript em modo `strict`
+- Next.js 16 (App Router, `cacheComponents`) com TypeScript em modo `strict`. Esta versão tem APIs novas: consulte `dashboard/node_modules/next/dist/docs/` antes de escrever código Next.
 - Node 24, npm
 - Estilo com CSS Modules ou Tailwind, sem bibliotecas de componentes pesadas sem necessidade
 
@@ -13,7 +29,7 @@ Espaço central de criação e desenvolvimento. Aqui ficam projetos, conteúdo, 
 - Tipagem explícita nas fronteiras (props, retornos de funções públicas, respostas de API). Nada de `any`.
 - Componentes pequenos, com uma responsabilidade. Server Components por padrão; `"use client"` só quando houver interação.
 - Nomes claros em inglês no código. Textos de interface em português.
-- Antes de concluir uma tarefa: `npm run lint`, `npm run typecheck` e `npm run build` precisam passar.
+- Antes de concluir uma tarefa, dentro de `dashboard/`: `npm run lint`, `npm run typecheck` e `npm run build` precisam passar. Para rodar: `npm run dev`.
 - Sem código morto, sem comentários óbvios. Comentar apenas o porquê quando não for evidente.
 
 ## Diretrizes de escrita
@@ -39,7 +55,7 @@ O foco é a experiência do usuário.
 
 ## Agentes
 
-Definidos em `.claude/agents/`. Cada um cuida de uma frente:
+Definidos em `.claude/agents/`. Cada um cuida de uma frente e consulta `knowledge/<agente>/` antes de trabalhar. As skills `aprender` e `feedback` alimentam essas pastas.
 
 | Agente | Frente |
 | --- | --- |
@@ -47,6 +63,6 @@ Definidos em `.claude/agents/`. Cada um cuida de uma frente:
 | `backend` | APIs, dados, integrações e conectores |
 | `ux-reviewer` | Revisão de UI/UX e acessibilidade, sem editar código |
 | `code-reviewer` | Revisão de qualidade, tipagem e bugs, sem editar código |
-| `content` | Roteiros, posts, legendas e textos |
-| `video` | Edição e processamento de vídeo e áudio com ffmpeg |
+| `copywriter` | Copy, roteiros, posts, legendas e textos na voz do usuário |
+| `video` | Edição com ffmpeg e vídeo programático com Remotion |
 | `research` | Pesquisa e levantamento de referências |
