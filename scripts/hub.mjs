@@ -114,6 +114,32 @@ const commands = {
     } else throw new Error("Subcomandos: add, move, done, update, rm");
   },
 
+  /** Agents hand work in here instead of in the task's notes, which belong to the user. */
+  async deliver({ args, flags }) {
+    const [sub, ...rest] = args;
+    const body = flags.file ? readFileSync(path.resolve(String(flags.file)), "utf8") : undefined;
+    const fields = {
+      ...(flags.title ? { title: flags.title } : {}),
+      ...(body !== undefined ? { body } : {}),
+      ...(flags.status ? { status: flags.status } : {}),
+      ...(flags.actor ? { actor: flags.actor } : {}),
+    };
+    if (sub === "add") {
+      const [taskId, title] = rest;
+      if (!taskId || !title) throw new Error('Uso: hub deliver add <tarefa> "Título" --file entrega.md [--status review] [--actor copywriter]');
+      const { deliverable } = await api("POST", "/deliverables", { taskId, title, ...fields });
+      console.log(`Entrega criada: ${deliverable.title} (${deliverable.id})`);
+    } else if (sub === "update") {
+      const [id] = rest;
+      if (!id) throw new Error("Uso: hub deliver update <id> [--file ...] [--title ...] [--status draft|review|changes|approved]");
+      const { deliverable } = await api("PATCH", `/deliverables/${id}`, fields);
+      console.log(`Entrega atualizada: ${deliverable.title}`);
+    } else if (sub === "rm") {
+      await api("DELETE", `/deliverables/${rest[0]}`);
+      console.log("Entrega excluída.");
+    } else throw new Error("Subcomandos: add, update, rm");
+  },
+
   async log({ args, flags }) {
     const [message] = args;
     if (!message) throw new Error('Uso: hub log "mensagem" [--project ...] [--actor ...]');
@@ -135,7 +161,7 @@ const commands = {
           event,
           sessionId: input.session_id,
           location: process.env.CODESPACE_NAME ?? hostname(),
-          prompt: event === "UserPromptSubmit" ? input.prompt : undefined,
+          prompt: event === "UserPromptSubmit" ? userPrompt(input.prompt) : undefined,
           reply: event === "Stop" ? lastReply(input.transcript_path) : undefined,
         },
         3000,
@@ -145,6 +171,12 @@ const commands = {
     }
   },
 };
+
+/** Harness notifications also arrive as prompts; only text typed by the user belongs in the hub. */
+function userPrompt(prompt) {
+  if (typeof prompt !== "string" || /^\s*<(task-notification|system-reminder)>/.test(prompt)) return undefined;
+  return prompt;
+}
 
 /** Last assistant text in the session transcript (JSONL). */
 function lastReply(transcriptPath) {
@@ -177,6 +209,9 @@ const HELP = `hub: CLI do dashboard
   hub task done <id>
   hub task update <id> [--title ...] [--desc ...] [--agent ...] [--priority low|medium|high]
   hub task rm <id>
+  hub deliver add <tarefa> "Título" --file entrega.md [--status review] [--actor copywriter]
+  hub deliver update <id> [--file ...] [--title ...] [--status draft|review|changes|approved]
+  hub deliver rm <id>
   hub log "mensagem" [--project ...]      registra na linha do tempo
 
 Config: HUB_URL e HUB_API_TOKEN (ou arquivo .env.hub). Atual: ${BASE}`;

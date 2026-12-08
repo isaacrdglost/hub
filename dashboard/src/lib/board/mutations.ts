@@ -2,9 +2,18 @@ import "server-only";
 import { and, asc, eq, inArray, max, notInArray, sql } from "drizzle-orm";
 import type { z } from "zod";
 import { getDb, type Database } from "@/lib/db";
-import { events, projects, runs, stages, tasks, type Project, type Task } from "@/lib/db/schema";
-import { FLOWS, type FlowKey } from "./constants";
-import type { eventInput, projectInput, projectPatch, stagesInput, taskInput, taskPatch } from "./validation";
+import { deliverables, events, projects, runs, stages, tasks, type Deliverable, type Project, type Task } from "@/lib/db/schema";
+import { DELIVERABLE_STATUSES, FLOWS, type DeliverableStatus, type FlowKey } from "./constants";
+import type {
+  deliverableInput,
+  deliverablePatch,
+  eventInput,
+  projectInput,
+  projectPatch,
+  stagesInput,
+  taskInput,
+  taskPatch,
+} from "./validation";
 
 type Actor = string;
 
@@ -179,6 +188,78 @@ export async function deleteTask(id: string, actor: Actor): Promise<void> {
   await log(db, { projectId: task.projectId, kind: "task_deleted", actor, message: `Excluiu a tarefa ${task.title}` });
 }
 
+/* Deliverables */
+
+export async function createDeliverable(input: z.output<typeof deliverableInput>, actor: Actor): Promise<Deliverable> {
+  const db = await getDb();
+  return db.transaction(async (tx) => {
+    const task = await taskById(tx, input.taskId);
+    const [row] = await tx
+      .select({ value: max(deliverables.position) })
+      .from(deliverables)
+      .where(eq(deliverables.taskId, input.taskId));
+    const [deliverable] = await tx
+      .insert(deliverables)
+      .values({ ...input, author: actor, position: (row?.value ?? -1) + 1 })
+      .returning();
+    await touchProject(tx, task.projectId);
+    await log(tx, {
+      projectId: task.projectId,
+      taskId: task.id,
+      kind: "deliverable_created",
+      actor,
+      message: `Entregou ${deliverable.title} em ${task.title}`,
+    });
+    return deliverable;
+  });
+}
+
+export async function updateDeliverable(
+  id: string,
+  patch: z.output<typeof deliverablePatch>,
+  actor: Actor,
+): Promise<Deliverable> {
+  const db = await getDb();
+  return db.transaction(async (tx) => {
+    const [current] = await tx.select().from(deliverables).where(eq(deliverables.id, id));
+    if (!current) throw new NotFoundError("Entrega não encontrada.");
+    const task = await taskById(tx, current.taskId);
+    const [deliverable] = await tx
+      .update(deliverables)
+      .set({ ...patch, updatedAt: new Date() })
+      .where(eq(deliverables.id, id))
+      .returning();
+    const statusChanged = patch.status !== undefined && patch.status !== current.status;
+    await touchProject(tx, task.projectId);
+    await log(tx, {
+      projectId: task.projectId,
+      taskId: task.id,
+      kind: "deliverable_updated",
+      actor,
+      message: statusChanged
+        ? `Marcou ${deliverable.title} como ${DELIVERABLE_STATUSES[deliverable.status as DeliverableStatus]}`
+        : `Atualizou a entrega ${deliverable.title}`,
+    });
+    return deliverable;
+  });
+}
+
+export async function deleteDeliverable(id: string, actor: Actor): Promise<void> {
+  const db = await getDb();
+  await db.transaction(async (tx) => {
+    const [deliverable] = await tx.delete(deliverables).where(eq(deliverables.id, id)).returning();
+    if (!deliverable) return;
+    const task = await taskById(tx, deliverable.taskId);
+    await log(tx, {
+      projectId: task.projectId,
+      taskId: task.id,
+      kind: "deliverable_deleted",
+      actor,
+      message: `Excluiu a entrega ${deliverable.title}`,
+    });
+  });
+}
+
 export async function addEvent(input: z.output<typeof eventInput>): Promise<void> {
   const db = await getDb();
   await log(db, input);
@@ -239,6 +320,12 @@ async function log(
   event: { kind: string; actor: string; message: string; projectId?: string; taskId?: string; runId?: string },
 ): Promise<void> {
   await tx.insert(events).values(event);
+}
+
+async function taskById(tx: Tx, id: string): Promise<Task> {
+  const [task] = await tx.select().from(tasks).where(eq(tasks.id, id));
+  if (!task) throw new NotFoundError("Tarefa não encontrada.");
+  return task;
 }
 
 async function nextPosition(tx: Tx, stageId: string): Promise<number> {

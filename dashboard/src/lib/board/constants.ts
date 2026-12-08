@@ -34,6 +34,16 @@ export const PROJECT_STATUSES = {
 export type ProjectStatus = keyof typeof PROJECT_STATUSES;
 export const PROJECT_STATUS_KEYS = Object.keys(PROJECT_STATUSES) as ProjectStatus[];
 
+export const DELIVERABLE_STATUSES = {
+  draft: "Rascunho",
+  review: "Em revisão",
+  changes: "Ajustar",
+  approved: "Aprovada",
+} as const;
+
+export type DeliverableStatus = keyof typeof DELIVERABLE_STATUSES;
+export const DELIVERABLE_STATUS_KEYS = Object.keys(DELIVERABLE_STATUSES) as DeliverableStatus[];
+
 export const RUN_STATUSES = {
   working: "Trabalhando",
   waiting: "Aguardando você",

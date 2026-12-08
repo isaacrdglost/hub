@@ -64,6 +64,27 @@ export const tasks = pgTable(
   (t) => [index("tasks_project_idx").on(t.projectId), index("tasks_stage_idx").on(t.stageId)],
 );
 
+/** Work an agent hands in for a task (a script, prompts, a proposal), reviewed apart from the task's notes. */
+export const deliverables = pgTable(
+  "deliverables",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    taskId: uuid("task_id")
+      .notNull()
+      .references(() => tasks.id, { onDelete: "cascade" }),
+    title: text("title").notNull(),
+    /** Markdown. */
+    body: text("body").notNull().default(""),
+    /** draft, review, changes or approved. */
+    status: text("status").notNull().default("review"),
+    /** Agent slug or user. */
+    author: text("author").notNull().default("claude"),
+    position: integer("position").notNull().default(0),
+    ...timestamps,
+  },
+  (t) => [index("deliverables_task_idx").on(t.taskId)],
+);
+
 /** A Claude Code session, reported by hooks. */
 export const runs = pgTable("runs", {
   id: uuid("id").primaryKey().defaultRandom(),
@@ -110,13 +131,19 @@ export const stagesRelations = relations(stages, ({ one, many }) => ({
   tasks: many(tasks),
 }));
 
-export const tasksRelations = relations(tasks, ({ one }) => ({
+export const tasksRelations = relations(tasks, ({ one, many }) => ({
   project: one(projects, { fields: [tasks.projectId], references: [projects.id] }),
   stage: one(stages, { fields: [tasks.stageId], references: [stages.id] }),
+  deliverables: many(deliverables),
+}));
+
+export const deliverablesRelations = relations(deliverables, ({ one }) => ({
+  task: one(tasks, { fields: [deliverables.taskId], references: [tasks.id] }),
 }));
 
 export type Project = typeof projects.$inferSelect;
 export type Stage = typeof stages.$inferSelect;
 export type Task = typeof tasks.$inferSelect;
+export type Deliverable = typeof deliverables.$inferSelect;
 export type Run = typeof runs.$inferSelect;
 export type HubEvent = typeof events.$inferSelect;

@@ -19,7 +19,7 @@ import {
 import { SortableContext, arrayMove, sortableKeyboardCoordinates, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { moveTaskAction } from "@/app/actions";
-import type { Stage, Task } from "@/lib/db/schema";
+import type { Deliverable, Stage, Task } from "@/lib/db/schema";
 import { AddTask } from "./add-task";
 import { positionBetween } from "./position";
 import { SortableTaskCard, TaskCardBody } from "./task-card";
@@ -31,6 +31,7 @@ interface BoardProps {
   projectId: string;
   stages: Stage[];
   tasks: Task[];
+  deliverables: Deliverable[];
 }
 
 function group(stages: Stage[], tasks: Task[]): Columns {
@@ -39,7 +40,7 @@ function group(stages: Stage[], tasks: Task[]): Columns {
   return columns;
 }
 
-export function Board({ projectId, stages, tasks }: BoardProps) {
+export function Board({ projectId, stages, tasks, deliverables }: BoardProps) {
   const [columns, setColumns] = useState(() => group(stages, tasks));
   const [source, setSource] = useState({ stages, tasks });
   const [activeId, setActiveId] = useState<string | null>(null);
@@ -152,6 +153,7 @@ export function Board({ projectId, stages, tasks }: BoardProps) {
 
   const activeTask = activeId ? findTask(activeId) : undefined;
   const openTask = openTaskId ? (findTask(openTaskId) ?? null) : null;
+  const byTask = groupDeliverables(deliverables);
 
   return (
     <>
@@ -182,6 +184,7 @@ export function Board({ projectId, stages, tasks }: BoardProps) {
                 stage={stage}
                 tasks={columns[stage.id] ?? []}
                 projectId={projectId}
+                deliverables={byTask}
                 onOpen={setOpenTaskId}
               />
             ))}
@@ -190,13 +193,23 @@ export function Board({ projectId, stages, tasks }: BoardProps) {
         <DragOverlay dropAnimation={{ duration: 150, easing: "ease-out" }}>
           {activeTask ? (
             <div className="w-68 cursor-grabbing">
-              <TaskCardBody task={activeTask} done={doneStages.has(activeTask.stageId)} lifted />
+              <TaskCardBody
+                task={activeTask}
+                done={doneStages.has(activeTask.stageId)}
+                deliverables={byTask.get(activeTask.id) ?? []}
+                lifted
+              />
             </div>
           ) : null}
         </DragOverlay>
       </DndContext>
 
-      <TaskDialog task={openTask} stages={stages} onClose={() => setOpenTaskId(null)} />
+      <TaskDialog
+        task={openTask}
+        stages={stages}
+        deliverables={openTask ? (byTask.get(openTask.id) ?? []) : []}
+        onClose={() => setOpenTaskId(null)}
+      />
 
       {error ? (
         <div
@@ -210,14 +223,21 @@ export function Board({ projectId, stages, tasks }: BoardProps) {
   );
 }
 
+function groupDeliverables(list: Deliverable[]): Map<string, Deliverable[]> {
+  const map = new Map<string, Deliverable[]>();
+  for (const d of list) map.set(d.taskId, [...(map.get(d.taskId) ?? []), d]);
+  return map;
+}
+
 interface ColumnProps {
   stage: Stage;
   tasks: Task[];
+  deliverables: Map<string, Deliverable[]>;
   projectId: string;
   onOpen: (id: string) => void;
 }
 
-function Column({ stage, tasks, projectId, onOpen }: ColumnProps) {
+function Column({ stage, tasks, deliverables, projectId, onOpen }: ColumnProps) {
   const { setNodeRef, isOver } = useDroppable({ id: stage.id });
   const headingId = `stage-${stage.id}`;
 
@@ -237,7 +257,13 @@ function Column({ stage, tasks, projectId, onOpen }: ColumnProps) {
       <SortableContext id={stage.id} items={tasks.map((t) => t.id)} strategy={verticalListSortingStrategy}>
         <ul ref={setNodeRef} className="flex min-h-12 flex-col gap-1.5">
           {tasks.map((task) => (
-            <SortableTaskCard key={task.id} task={task} done={stage.isDone} onOpen={onOpen} />
+            <SortableTaskCard
+              key={task.id}
+              task={task}
+              done={stage.isDone}
+              deliverables={deliverables.get(task.id) ?? []}
+              onOpen={onOpen}
+            />
           ))}
         </ul>
       </SortableContext>

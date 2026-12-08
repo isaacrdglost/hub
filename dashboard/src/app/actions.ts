@@ -7,6 +7,7 @@ import { requireUser } from "@/lib/auth/guards";
 import { createSessionToken, isValidPassword, SESSION_COOKIE, SESSION_MAX_AGE } from "@/lib/auth/session";
 import * as board from "@/lib/board/mutations";
 import {
+  deliverablePatch,
   firstIssue,
   projectInput,
   projectPatch,
@@ -118,4 +119,18 @@ export async function moveTaskAction(input: unknown): Promise<ActionResult> {
 
 export async function deleteTaskAction(id: string): Promise<ActionResult> {
   return run(() => board.deleteTask(id, USER));
+}
+
+/* Deliverables */
+
+export async function updateDeliverableAction(id: string, input: unknown): Promise<ActionResult> {
+  const parsed = deliverablePatch.safeParse(input);
+  if (!parsed.success) return { ok: false, error: firstIssue(parsed.error) };
+  return run(async () => {
+    await board.updateDeliverable(id, parsed.data, USER);
+  });
+}
+
+export async function deleteDeliverableAction(id: string): Promise<ActionResult> {
+  return run(() => board.deleteDeliverable(id, USER));
 }

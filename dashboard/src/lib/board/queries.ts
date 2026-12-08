@@ -1,8 +1,21 @@
 import "server-only";
-import { and, asc, desc, eq, ilike, ne, sql } from "drizzle-orm";
+import { and, asc, desc, eq, ilike, inArray, ne, sql } from "drizzle-orm";
 import { connection } from "next/server";
 import { getDb } from "@/lib/db";
-import { events, projects, runs, stages, tasks, type HubEvent, type Project, type Run, type Stage, type Task } from "@/lib/db/schema";
+import {
+  deliverables,
+  events,
+  projects,
+  runs,
+  stages,
+  tasks,
+  type Deliverable,
+  type HubEvent,
+  type Project,
+  type Run,
+  type Stage,
+  type Task,
+} from "@/lib/db/schema";
 
 export interface ProjectSummary extends Project {
   totalTasks: number;
@@ -14,6 +27,7 @@ export interface Board {
   project: Project;
   stages: Stage[];
   tasks: Task[];
+  deliverables: Deliverable[];
 }
 
 export interface ActiveTask extends Task {
@@ -70,7 +84,14 @@ export async function getBoard(projectId: string): Promise<Board | null> {
     db.select().from(stages).where(eq(stages.projectId, projectId)).orderBy(asc(stages.position)),
     db.select().from(tasks).where(eq(tasks.projectId, projectId)).orderBy(asc(tasks.position)),
   ]);
-  return { project, stages: stageRows, tasks: taskRows };
+  const deliverableRows = taskRows.length
+    ? await db
+        .select()
+        .from(deliverables)
+        .where(inArray(deliverables.taskId, taskRows.map((t) => t.id)))
+        .orderBy(asc(deliverables.position))
+    : [];
+  return { project, stages: stageRows, tasks: taskRows, deliverables: deliverableRows };
 }
 
 /** Resolves a project by id or by name (case-insensitive), for the CLI. */

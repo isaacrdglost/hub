@@ -23,7 +23,7 @@ async function ProjectContent({ params }: { params: PageProps<"/projetos/[id]">[
   const board = await getBoard(id);
   if (!board) notFound();
 
-  const { project, stages, tasks } = board;
+  const { project, stages, tasks, deliverables } = board;
   const events = await listEvents({ projectId: id, limit: 15 });
   const taskCounts = Object.fromEntries(stages.map((s) => [s.id, tasks.filter((t) => t.stageId === s.id).length]));
   const flow = FLOWS[project.flow as FlowKey]?.label ?? "Personalizado";
@@ -48,7 +48,7 @@ async function ProjectContent({ params }: { params: PageProps<"/projetos/[id]">[
         actions={<EditProjectButton project={project} stages={stages} taskCounts={taskCounts} />}
       />
 
-      <Board projectId={project.id} stages={stages} tasks={tasks} />
+      <Board projectId={project.id} stages={stages} tasks={tasks} deliverables={deliverables} />
 
       <Section title="Atividade do projeto">
         {events.length === 0 ? (

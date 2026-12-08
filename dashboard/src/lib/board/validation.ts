@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { FLOW_KEYS, PRIORITY_KEYS, PROJECT_STATUS_KEYS } from "./constants";
+import { DELIVERABLE_STATUS_KEYS, FLOW_KEYS, PRIORITY_KEYS, PROJECT_STATUS_KEYS } from "./constants";
 
 const text = (max: number) => z.string().trim().max(max);
 const optionalAgent = z
@@ -37,14 +37,14 @@ export const taskInput = z.object({
   projectId: z.uuid(),
   stageId: z.uuid().optional(),
   title: text(200).min(1, "Escreva um título."),
-  description: text(10000).default(""),
+  description: text(50000).default(""),
   agent: optionalAgent,
   priority: z.enum(PRIORITY_KEYS as [string, ...string[]]).default("medium"),
 });
 
 export const taskPatch = z.object({
   title: text(200).min(1, "Escreva um título.").optional(),
-  description: text(10000).optional(),
+  description: text(50000).optional(),
   agent: optionalAgent,
   priority: z.enum(PRIORITY_KEYS as [string, ...string[]]).optional(),
   stageId: z.uuid().optional(),
@@ -54,6 +54,21 @@ export const taskMove = z.object({
   taskId: z.uuid(),
   stageId: z.uuid(),
   position: z.number().finite(),
+});
+
+const deliverableStatus = z.enum(DELIVERABLE_STATUS_KEYS as [string, ...string[]]);
+
+export const deliverableInput = z.object({
+  taskId: z.uuid(),
+  title: text(200).min(1, "Dê um nome à entrega."),
+  body: text(100000).default(""),
+  status: deliverableStatus.default("review"),
+});
+
+export const deliverablePatch = z.object({
+  title: text(200).min(1, "Dê um nome à entrega.").optional(),
+  body: text(100000).optional(),
+  status: deliverableStatus.optional(),
 });
 
 export const eventInput = z.object({
