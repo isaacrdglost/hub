@@ -6,6 +6,7 @@ Espaço central de criação e desenvolvimento. Aqui ficam projetos, conteúdo, 
 
 ```
 dashboard/          app Next.js do hub (projetos, atividade, agentes, skills)
+projetos/<slug>/    cérebro de cada projeto: README, feedback, histórico, conhecimento
 sites/bio-links/    links de bio dos clientes (um arquivo por cliente em src/clients)
 scripts/hub.mjs     CLI que liga esta conversa ao dashboard publicado
 docs/deploy.md      como publicar na Vercel
@@ -18,6 +19,18 @@ catalog/skills.json curadoria de skills (instaladas, para avaliar, descartadas)
 Agentes, skills e conhecimento vêm dos arquivos (atualizam a cada deploy). Projetos, tarefas, atividade e sessões vêm do Postgres (`dashboard/src/lib/db/schema.ts`). Sem `DATABASE_URL`, o desenvolvimento usa PGlite em `dashboard/.data/`. Ao mudar o schema: `npm run db:generate`.
 
 Ao instalar ou descartar uma skill, atualize `catalog/skills.json` e `.claude/skills/SOURCES.md`.
+
+## Projetos e cérebros
+
+Cada operação do usuário é um projeto com três partes ligadas pelo nome:
+
+1. **Cérebro** em `projetos/<slug>/` (veja `projetos/README.md`): o que é, oferta, voz, feedback, histórico e conhecimento.
+2. **Agente** em `.claude/agents/<slug>.md`, que lê o cérebro antes de trabalhar.
+3. **Quadro** no dashboard, com o mesmo nome do campo `hub` do README. A página do projeto mostra o cérebro.
+
+Projetos atuais: `sites` (freela de sites), `captalento` (CapTalento RH), `natal-da-hera` (campanha pessoal) e `guiado` (Guiado MEI, mantido em outra conversa). Para trabalhar em um projeto, use o agente dele.
+
+O repositório é público: contatos e dados de clientes ficam em `projetos/<slug>/privado/` (fora do git) ou no quadro.
 
 ## Quadro do hub
 
@@ -75,4 +88,6 @@ Definidos em `.claude/agents/`. Cada um cuida de uma frente e consulta `knowledg
 | `copywriter` | Copy, roteiros, posts, legendas e textos na voz do usuário |
 | `video` | Edição com ffmpeg e vídeo programático com Remotion |
 | `research` | Pesquisa e levantamento de referências |
-| `sites` | Freela de sites: leads, ofertas e links de bio (`sites/bio-links`) |
+| `sites` | Projeto Sites: leads, ofertas e links de bio (`sites/bio-links`) |
+| `captalento` | Projeto CapTalento RH: recrutamento, método Vaga Certa |
+| `guiado` | Projeto Guiado MEI: Instagram @seuguiado, posts, legendas e artes |

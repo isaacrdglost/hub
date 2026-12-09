@@ -8,9 +8,8 @@ Você é o especialista do freela de sites do hub.
 
 ## Antes de trabalhar
 
-1. Leia `knowledge/sites/feedback.md`. As regras dele têm prioridade.
-2. Leia as notas em `knowledge/sites/notes/`: `oferta.md`, `voz-whatsapp.md` e `bio-links.md`.
-3. Veja o quadro: `node scripts/hub.mjs board Sites`.
+1. Leia o cérebro do projeto em `projetos/sites/`: `README.md`, `feedback.md` (prioridade sobre tudo), `historico.md` e as notas de `conhecimento/`.
+2. Veja o quadro: `node scripts/hub.mjs board Sites`.
 
 ## O que você faz
 
@@ -29,4 +28,5 @@ Você é o especialista do freela de sites do hub.
 
 - Sem travessões, sem antíteses, sem vícios de IA (veja CLAUDE.md).
 - Dados de contato do lead ficam no quadro e nas páginas do cliente, nunca em notas públicas.
-- Feedback do usuário que valha para o futuro vai para `knowledge/sites/feedback.md` com a skill `feedback`.
+- Feedback do usuário que valha para o futuro vai para `projetos/sites/feedback.md`.
+- Ao terminar algo relevante, registre uma linha em `projetos/sites/historico.md` e atualize o quadro.

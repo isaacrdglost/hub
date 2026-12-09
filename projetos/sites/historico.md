@@ -1,0 +1,7 @@
+# Histórico
+
+O mais recente no topo.
+
+- **09/12/2026:** projeto organizado no hub com funil de vendas. Leads de 09/12 registrados no quadro.
+- **09/12/2026:** links de bio da Boa Festa e do Thiago Bond no ar e enviados com a oferta de R$ 300. Criado o modelo `sites/bio-links` (um arquivo por cliente, textura por ramo, ícone com logo ou iniciais).
+- **09/12/2026:** definida a oferta menor (link de bio com triagem, R$ 300) para quem recusa a página por preço.

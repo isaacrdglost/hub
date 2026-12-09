@@ -2,4 +2,4 @@
 .env*.local
 
 # Entregas pessoais (dados de contato); ficam no hub, fora do git
-content/vsl-hera/
+projetos/*/privado/

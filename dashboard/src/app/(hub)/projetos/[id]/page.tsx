@@ -4,11 +4,13 @@ import { Suspense } from "react";
 import { EventList } from "@/components/activity/event-list";
 import { Board } from "@/components/board/board";
 import { EditProjectButton } from "@/components/projects/edit-project-dialog";
+import { ProjectBrain } from "@/components/projects/project-brain";
 import { PageHeader } from "@/components/ui/page-header";
 import { Section } from "@/components/ui/section";
 import { Skeleton } from "@/components/ui/skeleton";
 import { FLOWS, PROJECT_STATUSES, type FlowKey, type ProjectStatus } from "@/lib/board/constants";
 import { getBoard, listEvents } from "@/lib/board/queries";
+import { getProjectBrain } from "@/lib/hub/projects";
 
 export default function ProjectPage({ params }: PageProps<"/projetos/[id]">) {
   return (
@@ -24,7 +26,10 @@ async function ProjectContent({ params }: { params: PageProps<"/projetos/[id]">[
   if (!board) notFound();
 
   const { project, stages, tasks, deliverables } = board;
-  const events = await listEvents({ projectId: id, limit: 15 });
+  const [events, brain] = await Promise.all([
+    listEvents({ projectId: id, limit: 15 }),
+    getProjectBrain(project.name),
+  ]);
   const taskCounts = Object.fromEntries(stages.map((s) => [s.id, tasks.filter((t) => t.stageId === s.id).length]));
   const flow = FLOWS[project.flow as FlowKey]?.label ?? "Personalizado";
 
@@ -49,6 +54,8 @@ async function ProjectContent({ params }: { params: PageProps<"/projetos/[id]">[
       />
 
       <Board projectId={project.id} stages={stages} tasks={tasks} deliverables={deliverables} />
+
+      <ProjectBrain brain={brain} />
 
       <Section title="Atividade do projeto">
         {events.length === 0 ? (

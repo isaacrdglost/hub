@@ -11,6 +11,7 @@ Converte material bruto em notas que um agente consulta antes de trabalhar.
 ## Entrada
 
 - Agente: `copywriter`, `video`, `frontend`, `backend`, `ux-reviewer`, `code-reviewer` ou `research`. Se não for informado, deduza pelo assunto e confirme em uma linha.
+- Projeto: se o material for sobre um projeto (Sites, CapTalento, Guiado), a nota vai para `projetos/<slug>/conhecimento/` no lugar de `knowledge/<agente>/notes/`.
 - Material: um arquivo indicado, todos os arquivos de `knowledge/<agente>/inbox/`, ou texto colado na conversa (salve primeiro em `inbox/` com nome descritivo).
 
 ## Processo

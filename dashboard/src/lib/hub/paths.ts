@@ -7,6 +7,7 @@ export const paths = {
   agents: path.join(HUB_ROOT, ".claude", "agents"),
   skills: path.join(HUB_ROOT, ".claude", "skills"),
   knowledge: path.join(HUB_ROOT, "knowledge"),
+  projects: path.join(HUB_ROOT, "projetos"),
   catalog: path.join(HUB_ROOT, "catalog", "skills.json"),
 };
 

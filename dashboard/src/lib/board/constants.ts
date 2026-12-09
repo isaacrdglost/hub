@@ -66,6 +66,8 @@ export const AGENT_OPTIONS = [
   { value: "code-reviewer", label: "Revisor de código" },
   { value: "research", label: "Pesquisa" },
   { value: "sites", label: "Sites" },
+  { value: "captalento", label: "CapTalento" },
+  { value: "guiado", label: "Guiado" },
 ] as const;
 
 export function actorLabel(actor: string): string {
