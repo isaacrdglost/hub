@@ -3,6 +3,11 @@
 Regras aprendidas com os feedbacks do usuário. A mais recente fica no topo.
 Formato: data, regra, motivo.
 
+## 2026-12-09: textura discreta que diz o ramo, logo só tipográfico
+
+**Regra:** a textura é um detalhe de fundo, fraca, e precisa mostrar o que o cliente faz (casas e prédios para corretor). Nada de padrão chamativo que esconde o ramo. Sem logo, faça só a tipografia do nome, sem ícone. Mantenha as cores da marca em fundo claro, a menos que a marca peça o contrário.
+**Motivo:** a Viviane com estrelas douradas e fundo vinho ficou "muito forte" e não dava para entender que ela vende imóveis. Logo com ícone parece logo de verdade, que exige planejamento.
+
 ## 2026-12-09: textura e cara própria para cada cliente
 
 **Regra:** nenhum link de bio repete a textura de outro cliente. A textura sai do trabalho da pessoa (balões para quem decora com balão, brilhos dourados para a corretora que usa dourado) e o tema segue as cores da marca dela. Sem foto de perfil boa, faça um logo simples com o nome.

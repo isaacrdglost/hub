@@ -268,30 +268,29 @@
 
 /* Party balloons drifting up, for clients who decorate with balloons. */
 .balloons {
-  opacity: 0.22;
+  opacity: 0.08;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='280'%3E%3Cg transform='translate%2840 30%29 scale%281%29'%3E%3Cpath d='M0 34 Q-4 48 2 62' stroke='%23a8322d' stroke-width='1.2' fill='none'/%3E%3Cellipse cx='0' cy='14' rx='13' ry='16' fill='%23a8322d'/%3E%3Cpath d='M-3 31 L3 31 L0 27 Z' fill='%23a8322d'/%3E%3Cellipse cx='-5' cy='8' rx='3' ry='5' fill='white' fill-opacity='0.35'/%3E%3C/g%3E%3Cg transform='translate%28170 80%29 scale%280.8%29'%3E%3Cpath d='M0 34 Q-4 48 2 62' stroke='%23d4a64a' stroke-width='1.2' fill='none'/%3E%3Cellipse cx='0' cy='14' rx='13' ry='16' fill='%23d4a64a'/%3E%3Cpath d='M-3 31 L3 31 L0 27 Z' fill='%23d4a64a'/%3E%3Cellipse cx='-5' cy='8' rx='3' ry='5' fill='white' fill-opacity='0.35'/%3E%3C/g%3E%3Cg transform='translate%2895 160%29 scale%280.9%29'%3E%3Cpath d='M0 34 Q-4 48 2 62' stroke='%23e8a0a8' stroke-width='1.2' fill='none'/%3E%3Cellipse cx='0' cy='14' rx='13' ry='16' fill='%23e8a0a8'/%3E%3Cpath d='M-3 31 L3 31 L0 27 Z' fill='%23e8a0a8'/%3E%3Cellipse cx='-5' cy='8' rx='3' ry='5' fill='white' fill-opacity='0.35'/%3E%3C/g%3E%3Cg transform='translate%28210 210%29 scale%280.7%29'%3E%3Cpath d='M0 34 Q-4 48 2 62' stroke='%23a8322d' stroke-width='1.2' fill='none'/%3E%3Cellipse cx='0' cy='14' rx='13' ry='16' fill='%23a8322d'/%3E%3Cpath d='M-3 31 L3 31 L0 27 Z' fill='%23a8322d'/%3E%3Cellipse cx='-5' cy='8' rx='3' ry='5' fill='white' fill-opacity='0.35'/%3E%3C/g%3E%3Cg transform='translate%2820 200%29 scale%280.6%29'%3E%3Cpath d='M0 34 Q-4 48 2 62' stroke='%23d4a64a' stroke-width='1.2' fill='none'/%3E%3Cellipse cx='0' cy='14' rx='13' ry='16' fill='%23d4a64a'/%3E%3Cpath d='M-3 31 L3 31 L0 27 Z' fill='%23d4a64a'/%3E%3Cellipse cx='-5' cy='8' rx='3' ry='5' fill='white' fill-opacity='0.35'/%3E%3C/g%3E%3C/svg%3E");
   background-size: 240px 280px;
   animation: rise 60s linear infinite;
 }
 
-/* Gold sparkles in two layers that twinkle out of step. */
-.sparkle::before,
-.sparkle::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-size: 220px 220px;
-  animation: twinkle 4s ease-in-out infinite;
+/* A thin line of houses and buildings along the bottom edge, for brokers. */
+.skyline {
+  opacity: 0.16;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='140' fill='none' stroke='%237d1616' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M0 139H480'/%3E%3Cpath d='M10 139V95L45 65L80 95V139M38 139V115H52V139'/%3E%3Crect x='18' y='103' width='12' height='10'/%3E%3Cpath d='M95 139V40H145V139'/%3E%3Crect x='106' y='52' width='8' height='10'/%3E%3Crect x='106' y='72' width='8' height='10'/%3E%3Crect x='106' y='92' width='8' height='10'/%3E%3Crect x='106' y='112' width='8' height='10'/%3E%3Crect x='126' y='52' width='8' height='10'/%3E%3Crect x='126' y='72' width='8' height='10'/%3E%3Crect x='126' y='92' width='8' height='10'/%3E%3Crect x='126' y='112' width='8' height='10'/%3E%3Cpath d='M160 139V80L195 55L230 80V139M188 139V118H202V139'/%3E%3Crect x='170' y='90' width='14' height='12'/%3E%3Crect x='206' y='90' width='14' height='12'/%3E%3Cpath d='M245 139V105L270 85L295 105V139'/%3E%3Cpath d='M310 139V60H370V139'/%3E%3Crect x='320' y='72' width='8' height='10'/%3E%3Crect x='320' y='92' width='8' height='10'/%3E%3Crect x='320' y='112' width='8' height='10'/%3E%3Crect x='336' y='72' width='8' height='10'/%3E%3Crect x='336' y='92' width='8' height='10'/%3E%3Crect x='336' y='112' width='8' height='10'/%3E%3Crect x='352' y='72' width='8' height='10'/%3E%3Crect x='352' y='92' width='8' height='10'/%3E%3Crect x='352' y='112' width='8' height='10'/%3E%3Cpath d='M385 139V100L420 72L455 100V139M425 139V117H437V139'/%3E%3Crect x='395' y='108' width='12' height='10'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 480px 140px;
+  background-position: 0 100%;
+  animation: stroll 120s linear infinite;
 }
 
-.sparkle::before {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cpath d='M30 31Q30 40 39 40Q30 40 30 49Q30 40 21 40Q30 40 30 31Z' fill='%23d4ae5f'/%3E%3Cpath d='M150 25Q150 30 155 30Q150 30 150 35Q150 30 145 30Q150 30 150 25Z' fill='%23d4ae5f'/%3E%3Cpath d='M110 123Q110 130 117 130Q110 130 110 137Q110 130 103 130Q110 130 110 123Z' fill='%23e9cf8f'/%3E%3Cpath d='M190 160Q190 170 200 170Q190 170 190 180Q190 170 180 170Q190 170 190 160Z' fill='%23d4ae5f'/%3E%3Cpath d='M40 176Q40 180 44 180Q40 180 40 184Q40 180 36 180Q40 180 40 176Z' fill='%23e9cf8f'/%3E%3C/svg%3E");
-}
-
-.sparkle::after {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cpath d='M90 54Q90 60 96 60Q90 60 90 66Q90 60 84 60Q90 60 90 54Z' fill='%23e9cf8f'/%3E%3Cpath d='M200 86Q200 90 204 90Q200 90 200 94Q200 90 196 90Q200 90 200 86Z' fill='%23d4ae5f'/%3E%3Cpath d='M20 103Q20 110 27 110Q20 110 20 117Q20 110 13 110Q20 110 20 103Z' fill='%23d4ae5f'/%3E%3Cpath d='M160 195Q160 200 165 200Q160 200 160 205Q160 200 155 200Q160 200 160 195Z' fill='%23e9cf8f'/%3E%3Cpath d='M80 192Q80 200 88 200Q80 200 80 208Q80 200 72 200Q80 200 80 192Z' fill='%23d4ae5f'/%3E%3C/svg%3E");
-  background-position: 110px 40px;
-  animation-delay: -2s;
+@keyframes stroll {
+  from {
+    background-position: 0 100%;
+  }
+  to {
+    background-position: 480px 100%;
+  }
 }
 
 @keyframes rise {
@@ -300,16 +299,6 @@
   }
   to {
     background-position: 0 -280px;
-  }
-}
-
-@keyframes twinkle {
-  0%,
-  100% {
-    opacity: 0.15;
-  }
-  50% {
-    opacity: 0.55;
   }
 }
 
@@ -332,9 +321,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pattern,
-  .sparkle::before,
-  .sparkle::after {
+  .pattern {
     animation: none;
   }
   .action {
