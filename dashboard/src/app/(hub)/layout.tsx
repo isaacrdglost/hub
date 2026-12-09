@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import { logoutAction } from "@/app/actions";
+import { Logo } from "@/components/shell/logo";
 import { Nav, NavLinks } from "@/components/shell/nav";
 import { connection } from "next/server";
 import { getAuthMode } from "@/lib/auth/session";
@@ -16,8 +17,8 @@ export default function HubLayout({ children }: { children: ReactNode }) {
       </a>
       <div className="md:grid md:min-h-dvh md:grid-cols-[224px_1fr]">
         <aside className="flex flex-col border-b border-border px-4 py-4 md:sticky md:top-0 md:h-dvh md:border-b-0 md:border-r md:px-3 md:py-5">
-          <Link href="/" className="mb-4 block px-2.5 text-[15px] font-semibold tracking-tight md:mb-6">
-            Hub
+          <Link href="/" className="mb-4 block w-fit rounded-md px-2.5 py-1 text-fg md:mb-6">
+            <Logo className="h-7 w-auto" />
           </Link>
           <Suspense fallback={<NavLinks pathname={null} />}>
             <Nav />
