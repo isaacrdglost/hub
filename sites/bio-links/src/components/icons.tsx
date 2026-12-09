@@ -47,3 +47,20 @@ export function PinIcon() {
     </svg>
   );
 }
+
+export function WhatsAppIcon() {
+  return (
+    <svg aria-hidden width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round">
+      <path d="M4.5 19.5 5.6 16A8 8 0 1 1 8.4 18.6Z" />
+      <path d="M9.2 8.6c.2-.5.6-.6 1-.5l.6 1.4c.1.3 0 .5-.2.7l-.4.4a5.5 5.5 0 0 0 2.8 2.8l.4-.4c.2-.2.4-.3.7-.2l1.4.6c.1.4 0 .8-.5 1-.7.4-1.6.4-2.5 0a8 8 0 0 1-3.5-3.5c-.4-.9-.4-1.8.2-2.3Z" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+export function FacebookIcon() {
+  return (
+    <svg aria-hidden width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M13.5 21v-7.2h2.4l.4-2.8h-2.8V9.2c0-.8.2-1.4 1.4-1.4h1.5V5.3a20 20 0 0 0-2.2-.1c-2.2 0-3.7 1.3-3.7 3.8V11H8v2.8h2.5V21Z" />
+    </svg>
+  );
+}

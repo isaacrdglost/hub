@@ -8,6 +8,12 @@ export const vivianeCorreia: BioClient = {
   favicon: "/viviane-correia/logo.jpg",
   whatsapp: "5541997035942",
   instagram: "vivianecorreia.imoveis.sjp",
+  facebook: "viviane.correia.sjp",
+  team: [
+    { name: "Viviane Correia", phone: "5541997035942" },
+    { name: "Joelize Pizato", phone: "5541987479836" },
+    { name: "Atendimento", phone: "5541988758515" },
+  ],
   question: "Como posso te ajudar com o seu imóvel?",
   actions: [
     {

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import type { BioAction, BioClient } from "@/clients/types";
-import { ChevronIcon, Icon, InstagramIcon, PinIcon } from "./icons";
+import { ChevronIcon, FacebookIcon, Icon, InstagramIcon, PinIcon, WhatsAppIcon } from "./icons";
 import styles from "./bio-page.module.css";
 
 const CREDIT_URL = "https://isaac-paginas-de-conversao.vercel.app/";
@@ -60,6 +60,27 @@ export function BioPage({ client }: { client: BioClient }) {
           ))}
         </section>
 
+        {client.team ? (
+          <section aria-labelledby="team" className={styles.team}>
+            <h2 id="team" className={styles.teamTitle}>
+              Fale direto com a equipe
+            </h2>
+            {client.team.map((person) => (
+              <a
+                key={person.phone}
+                className={styles.teamLink}
+                href={whatsappUrl(person.phone, `Olá ${person.name.split(" ")[0]}! Vim pelo link da bio.`)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <WhatsAppIcon />
+                <span className={styles.teamName}>{person.name}</span>
+                <ChevronIcon />
+              </a>
+            ))}
+          </section>
+        ) : null}
+
         {client.gallery ? (
           <section aria-label={client.galleryLabel ?? "Fotos"} className={styles.gallery}>
             {client.gallery.map((photo) => (
@@ -87,9 +108,28 @@ export function BioPage({ client }: { client: BioClient }) {
               {client.address.label}
             </a>
           ) : null}
-          <a className={styles.footerLink} href={`https://www.instagram.com/${client.instagram}/`} target="_blank" rel="noopener noreferrer">
-            <InstagramIcon />@{client.instagram}
-          </a>
+          <div className={styles.social}>
+            <a
+              className={styles.socialLink}
+              href={`https://www.instagram.com/${client.instagram}/`}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Instagram @${client.instagram}`}
+            >
+              <InstagramIcon />
+            </a>
+            {client.facebook ? (
+              <a
+                className={styles.socialLink}
+                href={`https://www.facebook.com/${client.facebook}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+              >
+                <FacebookIcon />
+              </a>
+            ) : null}
+          </div>
           <a className={styles.credit} href={CREDIT_URL} target="_blank" rel="noopener noreferrer">
             Quer uma página assim? Feita por Isaac
           </a>

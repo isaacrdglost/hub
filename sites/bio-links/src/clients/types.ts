@@ -40,6 +40,10 @@ export interface BioClient {
   favicon?: string;
   whatsapp: string;
   instagram: string;
+  /** Facebook profile path, e.g. "viviane.correia.sjp". */
+  facebook?: string;
+  /** Extra people the visitor can message directly, listed after the main actions. */
+  team?: { name: string; phone: string }[];
   question: string;
   actions: BioAction[];
   gallery?: { src: string; alt: string }[];
