@@ -75,3 +75,4 @@ Definidos em `.claude/agents/`. Cada um cuida de uma frente e consulta `knowledg
 | `copywriter` | Copy, roteiros, posts, legendas e textos na voz do usuário |
 | `video` | Edição com ffmpeg e vídeo programático com Remotion |
 | `research` | Pesquisa e levantamento de referências |
+| `sites` | Freela de sites: leads, ofertas e links de bio (`sites/bio-links`) |

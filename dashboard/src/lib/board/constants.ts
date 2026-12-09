@@ -7,6 +7,10 @@ export const FLOWS = {
     label: "Conteúdo",
     stages: ["Ideias", "Roteiro", "Produção", "Edição", "Publicado"],
   },
+  sales: {
+    label: "Vendas",
+    stages: ["Leads", "Em conversa", "Proposta enviada", "Produção", "Entregue"],
+  },
   simple: {
     label: "Simples",
     stages: ["A fazer", "Fazendo", "Feito"],
@@ -61,6 +65,7 @@ export const AGENT_OPTIONS = [
   { value: "ux-reviewer", label: "Revisor de UX" },
   { value: "code-reviewer", label: "Revisor de código" },
   { value: "research", label: "Pesquisa" },
+  { value: "sites", label: "Sites" },
 ] as const;
 
 export function actorLabel(actor: string): string {
