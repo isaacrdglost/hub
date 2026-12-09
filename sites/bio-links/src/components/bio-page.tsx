@@ -61,7 +61,7 @@ export function BioPage({ client }: { client: BioClient }) {
         </section>
 
         {client.gallery ? (
-          <section aria-label="Festas no salão" className={styles.gallery}>
+          <section aria-label={client.galleryLabel ?? "Fotos"} className={styles.gallery}>
             {client.gallery.map((photo) => (
               <Image key={photo.src} src={photo.src} alt={photo.alt} width={346} height={346} className={styles.photo} />
             ))}

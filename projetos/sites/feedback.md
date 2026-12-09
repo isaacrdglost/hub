@@ -3,6 +3,11 @@
 Regras aprendidas com os feedbacks do usuário. A mais recente fica no topo.
 Formato: data, regra, motivo.
 
+## 2026-12-09: textura e cara própria para cada cliente
+
+**Regra:** nenhum link de bio repete a textura de outro cliente. A textura sai do trabalho da pessoa (balões para quem decora com balão, brilhos dourados para a corretora que usa dourado) e o tema segue as cores da marca dela. Sem foto de perfil boa, faça um logo simples com o nome.
+**Motivo:** com a mesma textura em todos, "parecia que eu vendia a mesma coisa para várias pessoas".
+
 ## 2026-12-09: links de bio com textura do ramo
 
 **Regra:** o fundo das páginas ganha uma textura desenhada a partir do ramo do cliente (confete para festas, linhas de planta baixa para imóveis), com movimento lento. Nada de blur ou manchas desfocadas. Contraste alto nos textos. Foto real ou logo do cliente no topo e logo ou iniciais no ícone da aba.

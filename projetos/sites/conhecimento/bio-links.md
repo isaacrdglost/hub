@@ -3,7 +3,8 @@
 - Código: `sites/bio-links/` (Next.js). Um arquivo por cliente em `src/clients/`; passo a passo no `README.md` da pasta.
 - No ar em https://link-da-bio-pdac.vercel.app/<slug> (projeto `link-da-bio-pdac` na Vercel, publica a cada push).
 - Estrutura: foto ou logo, nome, provas (nota no Google, anos de casa, resultados), pergunta de triagem, 3 a 4 botões com mensagem pronta, fotos reais, depoimento, endereço e Instagram.
-- Textura de fundo por ramo (`pattern`): `confetti` (festas), `blueprint` (imóveis). Ramo novo pede textura nova.
+- Textura de fundo (`pattern`), uma por cliente, sem repetir: `confetti` (Boa Festa), `blueprint` (Thiago), `balloons` (Ariane), `sparkle` (Viviane). Cliente novo pede textura nova, tirada do trabalho dele.
+- Corretor: vender como página de posicionamento e contato. O botão "Ver imóveis" leva ao sistema que ele já usa. Cadastro de imóveis dinâmico ainda não existe (decidido em 09/12).
 - Corretor de imóveis: incluir CRECI.
 
 ## Clientes

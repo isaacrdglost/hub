@@ -25,8 +25,8 @@ export interface BioTheme {
   /** Soft tint behind icons. */
   accentSoft: string;
   headingFont: "rounded" | "serif";
-  /** Background texture drawn from the brand: confetti for parties, floor-plan lines for real estate. */
-  pattern: "confetti" | "blueprint";
+  /** Background texture drawn from the client's work. Each client gets one no other client uses. */
+  pattern: "confetti" | "blueprint" | "balloons" | "sparkle";
 }
 
 export interface BioClient {
@@ -43,6 +43,8 @@ export interface BioClient {
   question: string;
   actions: BioAction[];
   gallery?: { src: string; alt: string }[];
+  /** Screen reader label for the photo strip, e.g. "Festas no salão". */
+  galleryLabel?: string;
   proof?: string[];
   quote?: { text: string; author: string };
   address?: { label: string; mapsQuery: string };

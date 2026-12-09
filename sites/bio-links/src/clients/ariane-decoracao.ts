@@ -4,8 +4,8 @@ export const arianeDecoracao: BioClient = {
   slug: "ariane-decoracao",
   name: "Ariane Decoração e Salão",
   tagline: "Salão de festas e decoração no Xaxim, Curitiba",
-  avatar: { src: "/ariane-decoracao/salao.jpg", alt: "Salão de festas da Ariane com mesas arrumadas e decoração ao fundo" },
-  monogram: "AD",
+  avatar: { src: "/ariane-decoracao/logo.png", alt: "Logo de Ariane Decoração e Salão" },
+  favicon: "/ariane-decoracao/logo.png",
   whatsapp: "5541999002016",
   instagram: "ariane.decoracao",
   question: "O que você precisa pra sua festa?",
@@ -36,10 +36,12 @@ export const arianeDecoracao: BioClient = {
     },
   ],
   gallery: [
+    { src: "/ariane-decoracao/salao.jpg", alt: "Salão de festas da Ariane com mesas arrumadas e decoração ao fundo" },
     { src: "/ariane-decoracao/festa-1.jpg", alt: "Mesa de chá de bebê com tema de cerejas e balões" },
     { src: "/ariane-decoracao/festa-2.jpg", alt: "Mesa de bolo com arco de flores brancas e folhagem" },
     { src: "/ariane-decoracao/festa-3.jpg", alt: "Decoração de aniversário de 60 anos em dourado e rosé" },
   ],
+  galleryLabel: "Festas e decorações da Ariane",
   proof: ["5,0 no Google", "72 avaliações", "11,6 mil seguidores"],
   address: {
     label: "Rua Ayrton Pizzatto Gusi, 751 · Xaxim",
@@ -55,6 +57,6 @@ export const arianeDecoracao: BioClient = {
     onAccent: "#ffffff",
     accentSoft: "#f6e1da",
     headingFont: "rounded",
-    pattern: "confetti",
+    pattern: "balloons",
   },
 };

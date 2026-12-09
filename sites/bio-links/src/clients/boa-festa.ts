@@ -40,6 +40,7 @@ export const boaFesta: BioClient = {
     { src: "/boa-festa/festa-2.jpg", alt: "Decoração de primeiro aniversário com tema safári" },
     { src: "/boa-festa/festa-3.jpg", alt: "Mesa de aniversário de 3 anos com balões coloridos" },
   ],
+  galleryLabel: "Festas no salão",
   proof: ["4,8 no Google", "117 avaliações", "8 anos de festas"],
   quote: {
     text: "Já é a terceira festa da minha filha. Salão sempre impecável, e a Fabi é uma querida.",
