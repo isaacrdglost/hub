@@ -6,6 +6,7 @@ Espaço central de criação e desenvolvimento. Aqui ficam projetos, conteúdo, 
 
 ```
 dashboard/          app Next.js do hub (projetos, atividade, agentes, skills)
+sites/bio-links/    links de bio dos clientes (um arquivo por cliente em src/clients)
 scripts/hub.mjs     CLI que liga esta conversa ao dashboard publicado
 docs/deploy.md      como publicar na Vercel
 knowledge/<agente>/ conhecimento de cada agente: inbox, sources, notes, feedback.md

@@ -1,0 +1,46 @@
+export type IconName = "cake" | "baby" | "briefcase" | "calendar" | "home" | "key" | "chart" | "search" | "camera" | "star";
+
+export interface BioAction {
+  title: string;
+  description: string;
+  icon: IconName;
+  /** Opens WhatsApp with this text ready to send. */
+  message?: string;
+  /** External link, used when the action is not a WhatsApp message. */
+  href?: string;
+}
+
+export interface BioTheme {
+  /** Page background. */
+  bg: string;
+  /** Cards and secondary buttons. */
+  surface: string;
+  text: string;
+  muted: string;
+  border: string;
+  /** Primary button and highlights. */
+  accent: string;
+  /** Text on top of the accent color. */
+  onAccent: string;
+  /** Soft tint behind icons. */
+  accentSoft: string;
+  headingFont: "rounded" | "serif";
+}
+
+export interface BioClient {
+  slug: string;
+  name: string;
+  tagline: string;
+  avatar?: string;
+  /** Shown in place of a photo when there is none. */
+  monogram?: string;
+  whatsapp: string;
+  instagram: string;
+  question: string;
+  actions: BioAction[];
+  gallery?: { src: string; alt: string }[];
+  proof?: string[];
+  quote?: { text: string; author: string };
+  address?: { label: string; mapsQuery: string };
+  theme: BioTheme;
+}
