@@ -22,16 +22,19 @@ function themeStyle(client: BioClient): CSSProperties {
     "--on-accent": t.onAccent,
     "--accent-soft": t.accentSoft,
     "--heading": t.headingFont === "serif" ? "var(--font-serif)" : "var(--font-rounded)",
+    // The display serif loses legibility in a two-line question, so serif themes ask in the body font.
+    "--question": t.headingFont === "serif" ? "var(--font-body)" : "var(--font-rounded)",
   } as CSSProperties;
 }
 
 export function BioPage({ client }: { client: BioClient }) {
   return (
     <main className={styles.page} style={themeStyle(client)}>
+      <div className={`${styles.pattern} ${styles[client.theme.pattern]}`} aria-hidden />
       <div className={styles.column}>
         <header className={styles.header}>
           {client.avatar ? (
-            <Image src={client.avatar} alt={`Logo ${client.name}`} width={104} height={104} className={styles.avatar} priority />
+            <Image src={client.avatar.src} alt={client.avatar.alt} width={104} height={104} className={styles.avatar} priority />
           ) : (
             <div className={styles.monogram} aria-hidden>
               {client.monogram}

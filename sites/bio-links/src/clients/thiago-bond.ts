@@ -4,7 +4,7 @@ export const thiagoBond: BioClient = {
   slug: "thiago-bond",
   name: "Thiago Bond",
   tagline: "Corretor de imóveis · Hauer, Boqueirão e Xaxim",
-  monogram: "TB",
+  avatar: { src: "/thiago-bond/rosto.jpg", alt: "Foto de Thiago Bond" },
   whatsapp: "5541996235763",
   instagram: "thiagobond.corretor",
   question: "Seu imóvel merece uma estratégia. Como posso te ajudar?",
@@ -45,5 +45,6 @@ export const thiagoBond: BioClient = {
     onAccent: "#15130f",
     accentSoft: "#2a2419",
     headingFont: "serif",
+    pattern: "blueprint",
   },
 };

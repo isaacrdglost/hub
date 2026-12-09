@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: PageProps<"/[slug]">): Promis
   return {
     title: client.name,
     description: `${client.tagline}. ${client.question}`,
-    openGraph: { title: client.name, description: client.tagline, images: client.avatar ? [client.avatar] : undefined },
+    openGraph: { title: client.name, description: client.tagline, images: client.avatar ? [client.avatar.src] : undefined },
   };
 }
 

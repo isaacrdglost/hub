@@ -25,13 +25,15 @@ export interface BioTheme {
   /** Soft tint behind icons. */
   accentSoft: string;
   headingFont: "rounded" | "serif";
+  /** Background texture drawn from the brand: confetti for parties, floor-plan lines for real estate. */
+  pattern: "confetti" | "blueprint";
 }
 
 export interface BioClient {
   slug: string;
   name: string;
   tagline: string;
-  avatar?: string;
+  avatar?: { src: string; alt: string };
   /** Shown in place of a photo when there is none. */
   monogram?: string;
   whatsapp: string;

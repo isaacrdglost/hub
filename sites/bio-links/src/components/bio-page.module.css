@@ -1,4 +1,6 @@
 .page {
+  position: relative;
+  isolation: isolate;
   min-height: 100dvh;
   background: var(--bg);
   color: var(--text);
@@ -83,10 +85,11 @@
 .question {
   margin: 0 0 4px;
   text-align: center;
-  font-family: var(--heading);
-  font-weight: 600;
-  font-size: 20px;
-  line-height: 1.3;
+  font-family: var(--question);
+  font-weight: 700;
+  font-size: 19px;
+  line-height: 1.35;
+  text-wrap: balance;
 }
 
 .action {
@@ -152,7 +155,7 @@
 .actionDescription {
   font-size: 14px;
   line-height: 1.4;
-  opacity: 0.82;
+  opacity: 0.9;
 }
 
 .chevron {
@@ -235,7 +238,51 @@
   text-decoration: none;
 }
 
+.pattern {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Party confetti, falling slowly behind the cards. */
+.confetti {
+  opacity: 0.28;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cg fill-opacity='0.9'%3E%3Ccircle cx='22' cy='30' r='3' fill='%23c81d74'/%3E%3Crect x='96' y='18' width='8' height='3.5' rx='1.75' transform='rotate(28 100 20)' fill='%238a3fd1'/%3E%3Ccircle cx='150' cy='62' r='2.5' fill='%23f2b632'/%3E%3Crect x='52' y='92' width='8' height='3.5' rx='1.75' transform='rotate(-35 56 94)' fill='%233aa76d'/%3E%3Ccircle cx='120' cy='128' r='3' fill='%238a3fd1'/%3E%3Crect x='14' y='150' width='8' height='3.5' rx='1.75' transform='rotate(60 18 152)' fill='%23f2b632'/%3E%3Ccircle cx='168' cy='164' r='2.5' fill='%23c81d74'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  animation: fall 40s linear infinite;
+}
+
+/* Floor-plan lines, a nod to the real estate trade. */
+.blueprint {
+  opacity: 0.09;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' fill='none' stroke='%23c9a55a' stroke-width='1'%3E%3Cpath d='M0 0.5H240M0.5 0V240' stroke-opacity='0.5'/%3E%3Cpath d='M40 40H150V120H40ZM150 70H200V160H110V120M75 120V160H110' /%3E%3Cpath d='M150 95a25 25 0 0 1-25 25' stroke-dasharray='3 4'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
+  animation: pan 90s linear infinite;
+}
+
+@keyframes fall {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 180px;
+  }
+}
+
+@keyframes pan {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 240px 240px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .pattern {
+    animation: none;
+  }
   .action {
     transition: none;
   }
