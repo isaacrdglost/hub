@@ -12,3 +12,5 @@
 | --- | --- | --- |
 | boa-festa | Salão de Festas Boa Festa (Fabi) | Proposta enviada em 09/12 |
 | thiago-bond | Thiago Bond, corretor | Proposta enviada em 09/12; falta CRECI; retomar em janeiro |
+| ariane-decoracao | Ariane Decoração e Salão (Xaxim) | Página pronta em 09/12, falta enviar a oferta |
+| viviane-correia | Viviane Correia, corretora (SJP) | Página pronta em 09/12, falta enviar; já tem site, gancho é o linktree com WhatsApp quebrado |
