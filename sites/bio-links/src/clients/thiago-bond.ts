@@ -5,6 +5,7 @@ export const thiagoBond: BioClient = {
   name: "Thiago Bond",
   tagline: "Corretor de imóveis · Hauer, Boqueirão e Xaxim",
   avatar: { src: "/thiago-bond/rosto.jpg", alt: "Foto de Thiago Bond" },
+  monogram: "TB",
   whatsapp: "5541996235763",
   instagram: "thiagobond.corretor",
   question: "Seu imóvel merece uma estratégia. Como posso te ajudar?",

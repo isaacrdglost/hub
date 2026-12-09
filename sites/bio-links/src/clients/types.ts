@@ -34,8 +34,10 @@ export interface BioClient {
   name: string;
   tagline: string;
   avatar?: { src: string; alt: string };
-  /** Shown in place of a photo when there is none. */
+  /** Shown in place of a photo when there is none, and in the tab icon. */
   monogram?: string;
+  /** Tab icon. Use the logo when there is one; without it the tab shows the initials. */
+  favicon?: string;
   whatsapp: string;
   instagram: string;
   question: string;

@@ -5,6 +5,7 @@ export const boaFesta: BioClient = {
   name: "Salão de Festas Boa Festa",
   tagline: "Fazenda Rio Grande · eventos das 10h às 21h",
   avatar: { src: "/boa-festa/logo.png", alt: "Logo do Salão de Festas Boa Festa" },
+  favicon: "/boa-festa/logo.png",
   whatsapp: "5541996961097",
   instagram: "boafesta_fazenda",
   question: "Qual festa você quer fazer?",
