@@ -16,4 +16,4 @@
 | thiago-bond | Thiago Bond, corretor | Proposta enviada em 09/12; falta CRECI; retomar em janeiro |
 | ariane-decoracao | Ariane Decoração e Salão (Xaxim) | Página pronta em 09/12, falta enviar a oferta |
 | viviane-correia | Viviane Correia, corretora (SJP) | Página pronta em 09/12, falta enviar; já tem site, gancho é o linktree com WhatsApp quebrado |
-| stephanie-sprengel | Stephanie Sprengel, corretora (Curitiba e SJP) | Prévia pronta em 10/12, falta o CRECI |
+| stephanie-sprengel | Stephanie Sprengel, corretora (foco em Pinhais) | Prévia pronta em 10/12, falta o CRECI |
