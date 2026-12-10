@@ -340,6 +340,20 @@
   animation: rise 60s linear infinite;
 }
 
+/* Street map with pins, for brokers. */
+.streets {
+  opacity: 0.1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' fill='none' stroke='%23233a58' stroke-width='1.5'%3E%3Cpath d='M0 70C90 70 110 110 180 110S290 70 360 70M0 250C80 250 120 210 200 210S300 250 360 250M90 0C90 60 70 120 70 180S90 300 90 360M260 0C260 80 290 120 290 190S260 290 260 360'/%3E%3Cpath d='M0 160H72M180 110V211M289 160H360M72 310H268M150 0V106' stroke-width='.8'/%3E%3Cpath d='M180 108c-7-9-10-13-10-18a10 10 0 0 1 20 0c0 5-3 9-10 18Z'/%3E%3Ccircle cx='180' cy='90' r='3.5'/%3E%3Cpath d='M268 312c-7-9-10-13-10-18a10 10 0 0 1 20 0c0 5-3 9-10 18Z'/%3E%3Ccircle cx='268' cy='294' r='3.5'/%3E%3C/svg%3E");
+  background-size: 360px 360px;
+  animation: wander 120s linear infinite;
+}
+
+@keyframes wander {
+  to {
+    background-position: 360px 360px;
+  }
+}
+
 /* A thin line of houses and buildings along the bottom edge, for brokers. */
 .skyline {
   opacity: 0.16;

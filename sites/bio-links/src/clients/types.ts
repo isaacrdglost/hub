@@ -26,7 +26,7 @@ export interface BioTheme {
   accentSoft: string;
   headingFont: "rounded" | "serif";
   /** Background texture drawn from the client's work. Each client gets one no other client uses. */
-  pattern: "confetti" | "blueprint" | "balloons" | "skyline";
+  pattern: "confetti" | "blueprint" | "balloons" | "skyline" | "streets";
 }
 
 export interface BioClient {
