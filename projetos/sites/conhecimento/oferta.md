@@ -9,7 +9,7 @@
 ## Link de bio com triagem (oferta menor)
 
 - Para quem recusa por investimento ou quer começar simples.
-- R$ 300 no Pix, ou no cartão.
+- R$ 219,99 no Pix, ou 2x de R$ 110 sem juros no cartão, ativo por 1 ano.
 - Vai pronto, com a cara do cliente, já no ar: https://link-da-bio-pdac.vercel.app/<slug>
 - Cada botão abre o WhatsApp com mensagem pronta ("Vim pelo link da bio..."), então o cliente sabe de onde veio o lead.
 - Referência de formato: bio do Guilherme Morais (só referência, nunca apresentar como trabalho próprio).
@@ -21,4 +21,4 @@
 3. Oferta (página completa) ou, se recusar por preço, link de bio pronto.
 4. Fechamento e entrega.
 
-O status de cada lead fica no projeto Sites do hub (Leads → Em conversa → Proposta enviada → Produção → Entregue).
+O status de cada lead fica no CRM do Notion.

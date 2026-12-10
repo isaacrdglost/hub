@@ -12,7 +12,7 @@ Freela de páginas para pequenos negócios: páginas de conversão e links de bi
 ## Oferta
 
 - **Página de conversão:** modelos por nicho em https://isaac-paginas-de-conversao.vercel.app. Preço abaixo do mercado enquanto o portfólio cresce.
-- **Link de bio com triagem:** R$ 300 no Pix ou cartão. Vai pronto, com a cara do cliente, para quem recusa a página por preço.
+- **Link de bio com triagem:** R$ 219,99 no Pix, ou 2x de R$ 110 sem juros no cartão, ativo por 1 ano. Esse preço é só do link de bio; a página completa tem preço próprio. Vai pronto, com a cara do cliente, para quem recusa a página por preço.
 
 Detalhes em `conhecimento/oferta.md`.
 
@@ -28,11 +28,11 @@ Mensagens curtas e quebradas, espelhando o tom do lead, sem fórmulas de atendim
 
 ## Estado atual
 
-O funil de leads vive no quadro do projeto Sites no hub (Leads → Em conversa → Proposta enviada → Produção → Entregue). Nomes e contatos dos leads ficam lá, fora deste repositório.
+A fonte única dos leads é o CRM no Notion, dentro da página "Prospecção ativa · Páginas de Conversão", junto com o Playbook de mensagens e o Diário. Leia antes de agir e atualize o card depois. O quadro Sites do hub fica para o trabalho de produção (páginas e entregas). Nomes e contatos dos leads nunca entram neste repositório.
 
 ## Como trabalhar neste projeto
 
 1. Leia `feedback.md` e as notas de `conhecimento/`.
-2. Veja o quadro: `node scripts/hub.mjs board Sites`.
+2. Leia o CRM e o Playbook no Notion (preços, textos e regras de envio). Veja também o quadro: `node scripts/hub.mjs board Sites`.
 3. Mensagens para leads saem como rascunho para aprovação. Nada é enviado sem o usuário.
 4. Link de bio novo: siga o `README.md` de `sites/bio-links/`.
