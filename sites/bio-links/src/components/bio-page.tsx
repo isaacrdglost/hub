@@ -21,6 +21,7 @@ function themeStyle(client: BioClient): CSSProperties {
     "--accent": t.accent,
     "--on-accent": t.onAccent,
     "--accent-soft": t.accentSoft,
+    "--highlight": t.highlight,
     "--heading": t.headingFont === "serif" ? "var(--font-serif)" : "var(--font-rounded)",
     // The display serif loses legibility in a two-line question, so serif themes ask in the body font.
     "--question": t.headingFont === "serif" ? "var(--font-body)" : "var(--font-rounded)",

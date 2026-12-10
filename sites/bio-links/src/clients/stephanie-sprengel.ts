@@ -54,6 +54,7 @@ export const stephanieSprengel: BioClient = {
     accent: "#233a58",
     onAccent: "#fdf8ee",
     accentSoft: "#ebe0cb",
+    highlight: "#d9a441",
     headingFont: "serif",
     pattern: "streets",
   },

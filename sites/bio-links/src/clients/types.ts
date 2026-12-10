@@ -24,6 +24,8 @@ export interface BioTheme {
   onAccent: string;
   /** Soft tint behind icons. */
   accentSoft: string;
+  /** Second brand color for small details: photo ring, pill outlines and the main button. */
+  highlight?: string;
   headingFont: "rounded" | "serif";
   /** Background texture drawn from the client's work. Each client gets one no other client uses. */
   pattern: "confetti" | "blueprint" | "balloons" | "skyline" | "streets";
