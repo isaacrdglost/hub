@@ -44,7 +44,7 @@ export const stephanieSprengel: BioClient = {
     { src: "/stephanie-sprengel/imovel-3.jpg", alt: "Sala decorada de um apartamento" },
   ],
   galleryLabel: "Imóveis apresentados pela Stephanie",
-  proof: ["15 anos de bagagem corporativa", "Engenharia e MBA"],
+  proof: ["Casa Encontra Imobiliária · CRECI J-11052", "15 anos de bagagem corporativa", "Engenharia e MBA"],
   theme: {
     bg: "#f5eddf",
     surface: "#fdf8ee",
