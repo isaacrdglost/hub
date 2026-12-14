@@ -139,6 +139,15 @@ export function BioPage({ client }: { client: BioClient }) {
             >
               <InstagramIcon />
             </a>
+            <a
+              className={styles.socialLink}
+              href={whatsappUrl(client.whatsapp, "Olá! Vim pelo link da bio.")}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp"
+            >
+              <WhatsAppIcon />
+            </a>
             {client.casamentos ? (
               <a
                 className={styles.socialLink}
