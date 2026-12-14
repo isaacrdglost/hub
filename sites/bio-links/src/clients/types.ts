@@ -1,4 +1,4 @@
-export type IconName = "cake" | "baby" | "briefcase" | "calendar" | "home" | "key" | "chart" | "search" | "camera" | "star";
+export type IconName = "cake" | "baby" | "briefcase" | "calendar" | "home" | "key" | "chart" | "search" | "camera" | "star" | "rings" | "cap";
 
 export interface BioAction {
   title: string;
@@ -28,7 +28,7 @@ export interface BioTheme {
   highlight?: string;
   headingFont: "rounded" | "serif";
   /** Background texture drawn from the client's work. Each client gets one no other client uses. */
-  pattern: "confetti" | "blueprint" | "balloons" | "skyline" | "streets";
+  pattern: "confetti" | "blueprint" | "balloons" | "skyline" | "streets" | "clouds";
 }
 
 export interface BioClient {
