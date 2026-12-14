@@ -66,3 +66,28 @@ export function FacebookIcon() {
     </svg>
   );
 }
+
+export function StarIcon({ fill = 1 }: { fill?: number }) {
+  const id = `star-${Math.round(fill * 100)}`;
+  return (
+    <svg aria-hidden width="16" height="16" viewBox="0 0 24 24">
+      <defs>
+        <linearGradient id={id}>
+          <stop offset={fill} stopColor="currentColor" />
+          <stop offset={fill} stopColor="currentColor" stopOpacity="0.25" />
+        </linearGradient>
+      </defs>
+      <path fill={`url(#${id})`} d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" />
+    </svg>
+  );
+}
+
+export function RingsIcon() {
+  return (
+    <svg aria-hidden width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+      <circle cx="9" cy="14" r="5" />
+      <circle cx="15" cy="14" r="5" />
+      <path d="M10.5 6.5 12 4l1.5 2.5" />
+    </svg>
+  );
+}

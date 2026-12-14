@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import type { BioAction, BioClient } from "@/clients/types";
-import { ChevronIcon, FacebookIcon, Icon, InstagramIcon, PinIcon, WhatsAppIcon } from "./icons";
+import { ChevronIcon, FacebookIcon, Icon, InstagramIcon, PinIcon, RingsIcon, StarIcon, WhatsAppIcon } from "./icons";
 import styles from "./bio-page.module.css";
 
 const CREDIT_URL = "https://isaac-paginas-de-conversao.vercel.app/";
@@ -43,6 +43,7 @@ export function BioPage({ client }: { client: BioClient }) {
           )}
           <h1 className={styles.name}>{client.name}</h1>
           <p className={styles.tagline}>{client.tagline}</p>
+          {client.google ? <GoogleRating google={client.google} /> : null}
           {client.proof ? (
             <ul className={styles.proof} aria-label="Destaques">
               {client.proof.map((item) => (
@@ -109,6 +110,12 @@ export function BioPage({ client }: { client: BioClient }) {
               {client.address.label}
             </a>
           ) : null}
+          {client.google?.reviewUrl ? (
+            <a className={styles.reviewLink} href={client.google.reviewUrl} target="_blank" rel="noopener noreferrer">
+              <StarIcon />
+              Avaliar no Google
+            </a>
+          ) : null}
           <div className={styles.social}>
             <a
               className={styles.socialLink}
@@ -119,6 +126,17 @@ export function BioPage({ client }: { client: BioClient }) {
             >
               <InstagramIcon />
             </a>
+            {client.casamentos ? (
+              <a
+                className={styles.socialLink}
+                href={client.casamentos}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Avaliações no Casamentos.com.br"
+              >
+                <RingsIcon />
+              </a>
+            ) : null}
             {client.facebook ? (
               <a
                 className={styles.socialLink}
@@ -153,6 +171,28 @@ function ActionLink({ action, phone, primary }: { action: BioAction; phone: stri
       </span>
       <span className={styles.chevron}>
         <ChevronIcon />
+      </span>
+    </a>
+  );
+}
+
+function GoogleRating({ google }: { google: NonNullable<BioClient["google"]> }) {
+  const stars = [0, 1, 2, 3, 4].map((i) => Math.min(1, Math.max(0, google.score - i)));
+  return (
+    <a
+      className={styles.rating}
+      href={google.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Nota ${google.score.toLocaleString("pt-BR")} de 5 com ${google.count} avaliações no Google`}
+    >
+      <span className={styles.stars}>
+        {stars.map((fill, i) => (
+          <StarIcon key={i} fill={fill} />
+        ))}
+      </span>
+      <span>
+        <strong>{google.count} avaliações</strong> no Google
       </span>
     </a>
   );

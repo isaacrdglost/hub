@@ -28,7 +28,7 @@ export interface BioTheme {
   highlight?: string;
   headingFont: "rounded" | "serif";
   /** Background texture drawn from the client's work. Each client gets one no other client uses. */
-  pattern: "confetti" | "blueprint" | "balloons" | "skyline" | "streets" | "leaves";
+  pattern: "confetti" | "blueprint" | "balloons" | "skyline" | "streets" | "vines";
 }
 
 export interface BioClient {
@@ -44,6 +44,10 @@ export interface BioClient {
   instagram: string;
   /** Facebook profile path, e.g. "viviane.correia.sjp". */
   facebook?: string;
+  /** Casamentos.com.br listing URL, shown as an icon next to the other profiles. */
+  casamentos?: string;
+  /** Google rating, shown under the tagline. `reviewUrl` adds an "Avaliar no Google" link at the bottom. */
+  google?: { score: number; count: number; url: string; reviewUrl?: string };
   /** Extra people the visitor can message directly, listed after the main actions. */
   team?: { name: string; phone: string }[];
   question: string;
