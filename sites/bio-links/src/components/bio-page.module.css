@@ -374,18 +374,12 @@
   }
 }
 
-/* Slow drifting clouds, for an outdoor events venue named after the blue sky. */
-.clouds {
-  opacity: 0.1;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='300' fill='none' stroke='%231f4e79' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M30 80h96a18 18 0 0 0-14-30 26 26 0 0 0-48-6 20 20 0 0 0-34 18 9 9 0 0 0 0 18Z'/%3E%3Cpath d='M250 190h120a20 20 0 0 0-18-34 30 30 0 0 0-56-8 22 22 0 0 0-38 22 10 10 0 0 0-8 20Z'/%3E%3Cpath d='M300 50h50M320 62h40M60 250h70M80 262h40' stroke-width='1'/%3E%3C/svg%3E");
-  background-size: 420px 300px;
-  animation: drift 150s linear infinite;
-}
-
-@keyframes drift {
-  to {
-    background-position: 420px 0;
-  }
+/* The leaf from the client's own logo, drifting down slowly. */
+.leaves {
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cg fill='%23505926'%3E%3Cpath d='M40 70q6-28 70-21-24 44-49 45l5-6q13-13 20-28-19-2-40 15z' transform='rotate(-10 70 60)'/%3E%3Cpath d='M170 190q6-28 70-21-24 44-49 45l5-6q13-13 20-28-19-2-40 15z' transform='rotate(25 200 190) scale(.8)' transform-origin='200 190'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  animation: fall 80s linear infinite;
 }
 
 @keyframes rise {

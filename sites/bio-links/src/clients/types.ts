@@ -28,7 +28,7 @@ export interface BioTheme {
   highlight?: string;
   headingFont: "rounded" | "serif";
   /** Background texture drawn from the client's work. Each client gets one no other client uses. */
-  pattern: "confetti" | "blueprint" | "balloons" | "skyline" | "streets" | "clouds";
+  pattern: "confetti" | "blueprint" | "balloons" | "skyline" | "streets" | "leaves";
 }
 
 export interface BioClient {
