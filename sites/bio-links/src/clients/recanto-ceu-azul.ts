@@ -20,6 +20,11 @@ export const recantoCeuAzul: BioClient = {
     url: "https://maps.google.com/maps?cid=14169365746073509280",
     reviewUrl: "https://maps.google.com/maps?cid=14169365746073509280",
   },
+  site: {
+    title: "Ver nosso site",
+    description: "Fotos do espaço, avaliações e orçamento",
+    href: "https://isaac-paginas-de-conversao.vercel.app/amostra/recanto-ceu-azul",
+  },
   question: "Qual é o seu evento?",
   actions: [
     {
@@ -46,15 +51,9 @@ export const recantoCeuAzul: BioClient = {
       icon: "briefcase",
       message: ask("evento de empresa"),
     },
-    {
-      title: "Conhecer o espaço",
-      description: "Fotos, estrutura e perguntas frequentes.",
-      icon: "home",
-      href: "https://isaac-paginas-de-conversao.vercel.app/amostra/recanto-ceu-azul",
-    },
   ],
   gallery: [
-    { src: "/recanto-ceu-azul/cerimonia-tenda.jpg", alt: "Cerimônia ao ar livre com tenda e passarela vermelha" },
+    { src: "/recanto-ceu-azul/noivos-brinde.jpg", alt: "Noivos sorrindo e brindando no salão" },
     { src: "/recanto-ceu-azul/noivos-carro.jpg", alt: "Noivos ao lado de um carro antigo no gramado" },
     { src: "/recanto-ceu-azul/salao.jpg", alt: "Salão com paredes de vidro e mesas decoradas" },
     { src: "/recanto-ceu-azul/quinze-anos.jpg", alt: "Mesa do bolo de 15 anos" },

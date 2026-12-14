@@ -48,6 +48,8 @@ export interface BioClient {
   casamentos?: string;
   /** Google rating, shown under the tagline. `reviewUrl` adds an "Avaliar no Google" link at the bottom. */
   google?: { score: number; count: number; url: string; reviewUrl?: string };
+  /** Highlighted link to the client's website, shown above the actions. */
+  site?: { title: string; description: string; href: string };
   /** Extra people the visitor can message directly, listed after the main actions. */
   team?: { name: string; phone: string }[];
   question: string;

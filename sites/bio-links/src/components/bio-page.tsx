@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import type { BioAction, BioClient } from "@/clients/types";
-import { ChevronIcon, FacebookIcon, Icon, InstagramIcon, PinIcon, RingsIcon, StarIcon, WhatsAppIcon } from "./icons";
+import { ChevronIcon, FacebookIcon, Icon, InstagramIcon, GlobeIcon, PinIcon, RingsIcon, StarIcon, WhatsAppIcon } from "./icons";
 import styles from "./bio-page.module.css";
 
 const CREDIT_URL = "https://isaac-paginas-de-conversao.vercel.app/";
@@ -52,6 +52,19 @@ export function BioPage({ client }: { client: BioClient }) {
             </ul>
           ) : null}
         </header>
+
+        {client.site ? (
+          <a className={styles.site} href={client.site.href} target="_blank" rel="noopener noreferrer">
+            <span className={styles.siteIcon}>
+              <GlobeIcon />
+            </span>
+            <span className={styles.siteText}>
+              <span className={styles.siteTitle}>{client.site.title}</span>
+              <span className={styles.siteDescription}>{client.site.description}</span>
+            </span>
+            <ChevronIcon />
+          </a>
+        ) : null}
 
         <section aria-labelledby="question" className={styles.actions}>
           <h2 id="question" className={styles.question}>
