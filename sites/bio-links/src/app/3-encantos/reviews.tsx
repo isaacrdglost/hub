@@ -6,111 +6,97 @@ import css from "./party.module.css";
 
 const SPEED = 0.02; // px por ms
 const RESUME_AFTER = 2500;
-const MIN_CARDS = 8;
-
-/**
- * Faixa de depoimentos que corre sozinha e em loop. A pessoa pode arrastar
- * para os lados (dedo ou mouse); depois de soltar, a faixa volta a correr.
- */
+// Cada avaliação ocupa um único cartão. Ao sair pela esquerda, ele volta pela direita.
 export default function Reviews({place,items}:{place:string;items:string[][]}) {
   const track = useRef<HTMLDivElement>(null);
-  const repeat = Math.max(1, Math.ceil(MIN_CARDS / Math.max(items.length, 1)));
-  const base = Array.from({ length: repeat }, () => items).flat();
-  // Duas cópias idênticas: ao passar da metade, volta ao início sem salto visível.
-  const loop = [...base, ...base];
-
   useEffect(() => {
     const el = track.current;
     if (!el) return;
+    const cards = Array.from(el.querySelectorAll("figure"));
+    if (cards.length < 2) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let pausedUntil = 0;
-    let dragging = false;
-    let visible = true;
-    let last = performance.now();
-    let pos = el.scrollLeft;
-    let frame = 0;
-
-    // Distância entre o primeiro card e o mesmo card na segunda cópia.
-    const period = (): number => {
-      const cards = el.children;
-      const a = cards[0] as HTMLElement | undefined;
-      const b = cards[base.length] as HTMLElement | undefined;
-      return a && b ? b.offsetLeft - a.offsetLeft : 0;
+    let offset = 0, stride = 0, width = 0;
+    let visible = false, last = performance.now(), resume = 0, frame = 0;
+    let pointer: number | null = null;
+    let previous = 0;
+    const draw = () => {
+      const total = stride * cards.length;
+      if (!total) return;
+      offset = ((offset % total) + total) % total;
+      cards.forEach((card, i) => {
+        const shift = (i+1)*stride <= offset ? total-offset : -offset;
+        card.style.transform = "translateX("+shift+"px)";
+      });
     };
-    const wrap = (): void => {
-      const p = period();
-      if (p <= 0) return;
-      if (pos >= p) pos -= p;
-      if (pos < 0) pos += p;
+    const measure = () => {
+      width = cards[0].getBoundingClientRect().width;
+      stride = width + parseFloat(getComputedStyle(el).columnGap);
+      draw();
     };
-
-    const tick = (now: number): void => {
-      const dt = Math.min(now - last, 64);
-      last = now;
-      if (visible && !dragging && !reduced.matches && now > pausedUntil) {
-        pos += dt * SPEED;
-        wrap();
-        el.scrollLeft = pos;
-      } else if (!dragging) {
-        pos = el.scrollLeft;
-        wrap();
-        if (pos !== el.scrollLeft) el.scrollLeft = pos;
+    const tick = (now:number) => {
+      if (visible && !reduced.matches && pointer===null && now>resume) {
+        offset += Math.min(now-last,64)*SPEED;
+        draw();
       }
-      frame = requestAnimationFrame(tick);
+      last=now;
+      frame=requestAnimationFrame(tick);
     };
-    frame = requestAnimationFrame(tick);
-
-    const hold = (): void => {
-      pausedUntil = performance.now() + RESUME_AFTER;
+    const move = (delta:number) => {
+      resume=performance.now()+RESUME_AFTER;
+      offset+=delta;
+      draw();
     };
-
-    // Arrastar com o mouse; no toque o navegador já rola nativamente.
-    let startX = 0;
-    let startScroll = 0;
-    const onDown = (e: PointerEvent): void => {
-      hold();
-      if (e.pointerType !== "mouse") return;
-      dragging = true;
-      startX = e.clientX;
-      startScroll = el.scrollLeft;
-      el.setPointerCapture(e.pointerId);
-      el.style.cursor = "grabbing";
+    const down = (e:PointerEvent) => {
+      if(!e.isPrimary || e.button!==0) return;
+      pointer=e.pointerId;
+      previous=e.clientX;
+      el.setPointerCapture(pointer);
     };
-    const onMove = (e: PointerEvent): void => {
-      if (!dragging) return;
-      pos = startScroll - (e.clientX - startX);
-      wrap();
-      el.scrollLeft = pos;
+    const drag = (e:PointerEvent) => {
+      if(pointer!==e.pointerId) return;
+      move(previous-e.clientX);
+      previous=e.clientX;
     };
-    const onUp = (): void => {
-      if (!dragging) return;
-      dragging = false;
-      el.style.cursor = "";
-      hold();
+    const up = (e:PointerEvent) => {
+      if(pointer===e.pointerId) pointer=null;
     };
-    const onWheel = (e: WheelEvent) => { if (Math.abs(e.deltaX)>Math.abs(e.deltaY)) hold(); };
-    el.addEventListener("wheel", onWheel, {passive:true});
-    el.addEventListener("touchend", hold, {passive:true});
-    const io = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-    });
+    const wheel = (e:WheelEvent) => {
+      if(Math.abs(e.deltaX)>Math.abs(e.deltaY)) {
+        e.preventDefault();
+        move(e.deltaX);
+      }
+    };
+    const key = (e:KeyboardEvent) => {
+      if(e.key==="ArrowLeft"||e.key==="ArrowRight"){
+        e.preventDefault();
+        move(e.key==="ArrowRight"?stride:-stride);
+      }
+    };
+    el.dataset.loop="true";
+    measure();
+    const observer=new ResizeObserver(measure);
+    observer.observe(cards[0]);
+    const io=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting});
     io.observe(el);
-
-    el.addEventListener("pointerdown", onDown);
-    el.addEventListener("pointermove", onMove);
-    el.addEventListener("pointerup", onUp);
-    el.addEventListener("pointercancel", onUp);
-    return () => {
+    frame=requestAnimationFrame(tick);
+    el.addEventListener("pointerdown",down);
+    el.addEventListener("pointermove",drag);
+    el.addEventListener("lostpointercapture",up);
+    el.addEventListener("wheel",wheel,{passive:false});
+    el.addEventListener("keydown",key);
+    return ()=>{
       cancelAnimationFrame(frame);
       io.disconnect();
-      el.removeEventListener("wheel", onWheel);
-      el.removeEventListener("touchend", hold);
-      el.removeEventListener("pointerdown", onDown);
-      el.removeEventListener("pointermove", onMove);
-      el.removeEventListener("pointerup", onUp);
-      el.removeEventListener("pointercancel", onUp);
+      observer.disconnect();
+      el.removeEventListener("pointerdown",down);
+      el.removeEventListener("pointermove",drag);
+      el.removeEventListener("lostpointercapture",up);
+      el.removeEventListener("wheel",wheel);
+      el.removeEventListener("keydown",key);
+      delete el.dataset.loop;
+      cards.forEach(card=>card.style.removeProperty("transform"));
     };
-  }, [base.length]);
+  },[items.length]);
 
   return <section id="avaliacoes" className={css.reviews}>
     <div className={css.wrap}>
@@ -118,8 +104,8 @@ export default function Reviews({place,items}:{place:string;items:string[][]}) {
       <h2>Nas palavras das famílias</h2>
     </div>
     <div ref={track} className={css.track} aria-label="Depoimentos das famílias" tabIndex={0}>
-      {loop.map(([name,text],i)=><figure key={i} aria-hidden={i>=items.length}>
-        <figcaption><b>{name[0]}</b>{name}</figcaption>
+      {items.map(([name,text])=><figure key={name}>
+        <figcaption><b aria-hidden>{name[0]}</b>{name}</figcaption>
         <span aria-label="5 de 5 estrelas">★★★★★</span>
         <blockquote>{text}</blockquote>
       </figure>)}

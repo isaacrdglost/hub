@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Gallery from "./gallery";
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect, type MouseEvent } from "react";
 import css from "./party.module.css";
 
 const site = "/amostra/3-encantos";
@@ -58,7 +58,7 @@ function Address({bio=false}:{bio?:boolean}) {
   return <div className={css.address}>
     <iframe title="Mapa da 3 Encantos em Curitiba" loading="lazy" src="https://www.google.com/maps?q=-25.5393193,-49.2427093&z=16&hl=pt-BR&output=embed"/>
     <div className={css.street}><Image src="/3-encantos/fachada.jpg" alt="Fachada do salão" width={62} height={70}/><p>Rua 8 de Maio – Dia da Vitória, 298<br/>Alto Boqueirão, Curitiba</p></div>
-    {!bio&&<div className={css.row}><a href={route}>Como chegar ↗</a><button onClick={share}>Compartilhar</button></div>}
+    {!bio&&<div className={css.row}><a href={route}>Como chegar ↗</a><a href={maps} onClick={e=>{e.preventDefault();void share()}}>Compartilhar</a></div>}
     <span role="status">{status}</span>
     {status.startsWith("Copie")&&<input readOnly value={maps} aria-label="Link do mapa" onFocus={e=>e.target.select()}/>}
   </div>
@@ -68,12 +68,15 @@ export default function Party({bio=false}:{bio?:boolean}) {
   const question=chat("Olá, 3 Encantos! Vim "+(bio?"do link da bio":"do site")+" e tenho uma dúvida sobre uma festa.");
   const dialog=useRef<HTMLDialogElement>(null);
   const [initial,setInitial]=useState("");
-  function ask(type=types[0]){
+  useEffect(()=>{
+    if(initial)dialog.current?.showModal();
+  },[initial]);
+  function ask(e:MouseEvent<HTMLAnchorElement>,type=types[0]){
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!window.HTMLDialogElement)return;
+    e.preventDefault();
     setInitial(type);
-    dialog.current?.showModal();
-    if(dialog.current) dialog.current.scrollTop=0;
   }
-  const quote=<button className={css.cta} onClick={()=>ask()}><Icon name="calendar"/>Consultar data</button>;
+  const quote=<a className={css.cta} aria-haspopup="dialog" href={chat("Olá, vim pelo site e gostaria de consultar uma data para uma festa.")} onClick={e=>ask(e)}><Icon name="calendar"/>Consultar data</a>;
   const brand=<Image className={css.logo} src="/3-encantos/logo.jpg" width={180} height={180} alt="3 Encantos Festas e Eventos"/>;
   const profile=<Image className={css.cover} src="/3-encantos/festa.png" width={620} height={620} loading="eager" sizes="(max-width:740px) 88vw,540px" alt="Capivarinha de chapéu de festa ao lado do bolo"/>;
   return <main className={css.party} lang="pt-BR">
@@ -89,9 +92,11 @@ export default function Party({bio=false}:{bio?:boolean}) {
         ["cake","Aniversário infantil","Consultar data, tema e buffet",types[0]],
         ["baby","Chá de bebê","Planejar a chegada do bebê",types[1]],
         ["star","Outras comemorações","15 anos, aniversários e noivados",types[5]]
-      ] as const).map(([icon,title,hint,type])=><button className={css.bioAction} key={title} onClick={()=>ask(type)}>
+      ] as const).map(([icon,title,hint,type])=><a className={css.bioAction} data-icon={icon} key={title} aria-haspopup="dialog"
+        href={chat("Olá, vim pelo link da bio e gostaria de consultar uma data. Evento: "+type)}
+        onClick={e=>ask(e,type)}>
         <Icon name={icon} size={26}/><span>{title}<small>{hint}</small></span>→
-      </button>)}
+      </a>)}
       <Gallery bio/>
       <blockquote>“Cada detalhe foi preparado com muito carinho, cuidado e dedicação.”<cite>Michelle Costa · Google</cite></blockquote>
       <Address bio/>
@@ -146,11 +151,11 @@ export default function Party({bio=false}:{bio?:boolean}) {
       </section>
       <footer className={css.wrap}>{brand}<div className={css.links}><a href={photos}>Instagram</a><a href="https://www.facebook.com/3encantosfestas/">Facebook</a><Link href="/3-encantos">Todos os links</Link></div></footer>
     </>}
-    <dialog data-bio={bio} className={css.inquiry} ref={dialog} aria-labelledby="title" onClose={e=>{if(e.target===e.currentTarget)setInitial("")}}>
+    {initial&&<dialog data-bio={bio} className={css.inquiry} ref={dialog} aria-labelledby="title" onClose={e=>{if(e.target===e.currentTarget)setInitial("")}}>
       <button className={css.close} aria-label="Fechar" onClick={()=>dialog.current?.close()}>×</button>
       <h2 id="title">{bio?(initial==="Outro evento"?"Outra comemoração":initial):"Planeje sua festa"}</h2>
 
-      {initial&&<Inquiry initial={initial} bio={bio}/>}
-    </dialog>
+      <Inquiry initial={initial} bio={bio}/>
+    </dialog>}
   </main>
 }

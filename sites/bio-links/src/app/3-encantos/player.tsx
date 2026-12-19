@@ -1,5 +1,5 @@
 import Image from "next/image";
-import {useRef,useState} from "react";
+import {useEffect,useRef,useState} from "react";
 import {source,tours} from "./media";
 import css from "./party.module.css";
 
@@ -8,6 +8,7 @@ function Film({index}:{index:number}){
   const [playing,setPlaying]=useState(false);
   const [position,setPosition]=useState(0);
   const [error,setError]=useState(false);
+  useEffect(()=>{if(video.current)video.current.controls=false},[]);
   async function toggle(){
     const el=video.current;
     if(!el)return;
@@ -15,7 +16,7 @@ function Film({index}:{index:number}){
     try{await el.play()}catch{setError(true)}
   }
   return <div className={css.film}>
-    <video ref={video} playsInline preload="metadata"
+    <video ref={video} controls playsInline preload="metadata"
       poster={source("tour"+index+".jpg")} src={source("tour"+index+".mp4")} aria-label={tours[index]}
       onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)}
       onTimeUpdate={({currentTarget:v})=>{
@@ -38,13 +39,14 @@ function Film({index}:{index:number}){
 export default function Player(){
   const [clip,setClip]=useState(0);
   const next=(delta:number)=>(clip+delta+tours.length)%tours.length;
-  return <div className={css.deck}>
+  return <figure className={css.deck}>
+    <noscript><style>{'.'+css.play+',.'+css.progress+',.'+css.peek+'{display:none!important}'}</style></noscript>
     <div className={css.stack}>
       {[-1,1].map(dir=><button key={dir} className={css.peek} aria-label={dir===1?"Próximo vídeo":"Vídeo anterior"} onClick={()=>setClip(next(dir))}>
-        <Image src={source("tour"+next(dir)+".jpg")} alt="" fill unoptimized/>
+        <Image src={source("tour"+next(dir)+".jpg")} alt={"Prévia de vídeo: "+tours[next(dir)]} fill unoptimized/>
         <span>{dir===1?"→":"←"}</span></button>)}
       <Film key={clip} index={clip}/>
     </div>
-    <div className={css.caption} aria-live="polite">{tours[clip]}<span>0{clip+1} / 03</span></div>
-  </div>
+    <figcaption className={css.caption} aria-live="polite">{tours[clip]}<span>0{clip+1} / 03</span></figcaption>
+  </figure>
 }
