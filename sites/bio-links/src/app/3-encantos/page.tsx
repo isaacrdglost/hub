@@ -1,5 +1,7 @@
+import { icons } from "./icons";
 import Party from "./party";
 export const metadata = {
+  icons,
   title: "3 Encantos | Orçamentos e visitas",
   description: "Consulte uma data para sua festa e conheça a 3 Encantos no Alto Boqueirão, em Curitiba.",
   openGraph: {

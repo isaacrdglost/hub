@@ -1,5 +1,7 @@
+import { icons } from "../../3-encantos/icons";
 import Party from "../../3-encantos/party";
 export const metadata = {
+  icons,
   title: "3 Encantos | Salão e buffet infantil em Curitiba",
   description: "Conheça o salão, assista aos vídeos e veja festas realizadas pela 3 Encantos em Curitiba.",
   openGraph: {
